@@ -301,6 +301,22 @@ as a reliable recurring Seattle pick.
   II," both Seattle, both naming zero Terraform/Ansible/SIEM keywords). Query
   `boards-api.greenhouse.io/v1/boards/digitalocean98/jobs` directly going
   forward instead of treating this as egress-blocked/unresolvable.
+- **Censys** — Greenhouse token `censys`. **NEW source, 2026-11-30**, found via
+  a fresh discovery sweep. Internet-intelligence/security-outcomes platform.
+  Recurring candidate `8932085002` ("Senior Site Reliability Engineer", Remote
+  US/Canada, Terraform+Prometheus+Grafana+OpenTelemetry) — no citizenship or
+  clearance language found. Shipped as a top pick on first appearance;
+  re-check each run.
+- **Iterable** — Ashby org slug `iterable` (Greenhouse and Lever tokens for
+  this name both 404 — it's on Ashby). **NEW source, 2026-11-30**, found via a
+  fresh discovery sweep. Recurring candidate `00f45628-ae53-4f95-a414-
+  e3e8fdc7155d` ("Senior Cloud Security Engineer", Remote US, Terraform+SIEM+
+  Datadog+Elastic+Grafana — one of the strongest single-JD keyword matches
+  found in this scan's history) — no citizenship or clearance language found.
+  Shipped as a top pick on first appearance; re-check each run. Per-job Ashby
+  posting renders an empty SPA via WebFetch (same known limitation as
+  Crusoe/Paxos/TENEX.AI on Ashby) — use the Ashby JSON API's `descriptionPlain`
+  field for validation instead.
 
 ### Demoted to spot-check-only 2026-10-26 (5th consecutive non-qualifying run)
 
@@ -376,6 +392,27 @@ For WebSearch / Google:
 - Re-review this file quarterly — employers shut down hiring or change ATS hosts.
 - If a company appears 3+ runs in a row with no qualifying role, drop it.
 - Add new finds under the right section; keep alphabetical inside each group.
+
+### From 2026-11-30 run
+
+- **2 brand-new qualifying sources**: **Censys** (Greenhouse token `censys`) — "Senior Site Reliability Engineer" (`8932085002`, Remote US/Canada, Terraform+Prometheus+Grafana+OpenTelemetry, no citizenship/clearance language) — shipped as a top pick. **Iterable** (Ashby org slug `iterable`, not Greenhouse/Lever — both 404) — "Senior Cloud Security Engineer" (`00f45628-ae53-4f95-a414-e3e8fdc7155d`, Remote US, Terraform+SIEM+Datadog+Elastic+Grafana — one of the strongest single-JD keyword matches found in this scan's history, no citizenship/clearance language) — shipped as a top pick. Both found via a fresh discovery sweep.
+- **New resolvable-but-non-qualifying ATS token**: **Two Six Technologies** (Greenhouse token `twosixtechnologies`, 92 reqs) — gov-contractor, DevOps/Cloud/Linux roles exist but all onsite in clearance-cleared VA/CO locations, fails filter 3 structurally (same pattern as Leidos's onsite-clearance field sites). Not added to active rotation; worth tracking only if a remote-tagged req appears.
+- **Leidos's "Orchestration" team is unusually active**: alongside the 2 already-recurring shipped picks (`R-00197276`, `R-00197465`), a fresh sweep found 3 more near-duplicate reqs on the same team this run — `R-00197231` ("Orchestration & Analytics Systems Engineer", strongest of the 3: Terraform+Ansible+SIEM+Splunk+Elastic+Grafana), `R-00197800` ("Orchestration Event Management Engineer"), `R-00197235` ("Orchestration & Performance Management Engineer"). All Remote/Teleworker US, active DoD Secret clearance + US citizenship required, held back this run purely for shortlist redundancy. Re-check all 3 IDs each run going forward alongside the 2 shipped picks and the weakest recurring pick `R-00196293` — this team posts frequently and may be worth monitoring as a mini-source of its own. Checked and ruled out this run (don't re-chase unless JD changes): `R-00197770` (Ansible only, no Terraform/observability), `R-00196799` (observability/Splunk but no Terraform/Ansible), `R-00197713-1` (Ansible only, no observability/SIEM term).
+- **Fastly's board now has ZERO Terraform/Ansible matches at all** across its full 51-req board (down from 6 near-misses last run, two runs after its former top pick `8256238` was confirmed dead) — effectively exhausted as a source; needs a fresh discovery pass if revisited rather than routine weekly budget.
+- **Cloudflare's `8263016` Remote-US location option flip-flopped again** — present as of 2026-11-23, gone again this run (back to onsite/hybrid office-list only, which still includes Seattle so it still qualifies via that route). Treat this req's remote-eligibility as unstable rather than a settled upgrade.
+- **Zscaler shipped zero for a 3rd consecutive run** on a fresh full-board sweep (384 reqs, 35 raw Terraform/Ansible hits, all onsite-Santa-Clara/Crystal-City-clearance/state-restricted-remote/manager-tier) — approaching the 3-strikes demotion threshold; consider demoting to spot-check-only if a 4th consecutive zero occurs.
+- **Grafana Labs surfaced 2 new Terraform/observability-matching "Remote US" roles** this run — "Staff Field Engineer" (`6261289004`) and "Staff Software Engineer - Application Core Services" (`6227875004`) — both held back as presales/non-SRE-profile fits (consistent with the known false-positive pattern for this employer). Still worth tracking in case a genuinely infra/SRE-titled US-remote role appears — the company clearly has true SRE roles, just not in the US yet (see 2026-11-23 Elastic/Grafana notes).
+- **Garner Health's title/body inconsistency (flagged unresolved 2026-11-23) is confirmed cosmetic** after reading the full JD body this run — same IC infra role described two ways ("SRE" title field vs. "Senior Staff Platform Engineer" body opening line), not a stale/wrong listing. Recommend shipping this pick going forward without further hesitation.
+- **SmarterDx's recurring pick (`5204868007`)** — held back purely for curation on 2026-11-23 — reconfirmed fully live and qualifying this run, shipped.
+- **Workday URL-format gotcha confirmed**: the per-job detail endpoint requires the job's full `externalPath` (location slug + title slug + ID), not the bare job ID — a bare-ID 404 on CrowdStrike/F5/Red Hat/Leidos tenants is **not** a dead-job signal, it's the wrong URL format. Worth keeping in mind for future runs so this isn't misread as a job going dead.
+- **Blackpoint Cyber remains fully unresolvable for a 2nd run** — no ATS token found across Greenhouse/Lever/Ashby guesses, only VC-portfolio mirror links (`jobs.accel.com`) found again. Candidate for dropping per the 3-strikes convention if a 3rd miss occurs.
+- **Gravwell's Greenhouse board now has 0 open jobs** — the previously-tracked "Customer SIEM Engineer" lead is gone entirely. Demote/drop as a lead.
+- **Pondurance remains egress-blocked across multiple sessions now** — the same unvalidatable "Senior Platform Engineer" lead persists; this source may need the proxy block lifted externally to ever ship.
+- **New discovery-sweep leads checked and ruled out**: Cribl (only SRE role is Remote-Australia, fails filter 3), Synack (0 SRE/DevOps titles).
+- **Tesla Energy**: 403 for an 11th+ consecutive run — strong case to finally formalize as a permanent skip rather than a weekly retry, though not yet formally removed this run.
+- **LinkedIn**: 0 direct `linkedin.com/jobs` URLs — 10th+ consecutive structural indexing gap, unchanged.
+- **Amazon/Microsoft/T-Mobile/Workiva**: egress/API issues persist a 10th consecutive run, no change.
+- Reviewed 2026-11-23 → 2026-11-30.
 
 ### From 2026-11-23 run
 
