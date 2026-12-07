@@ -65,7 +65,7 @@ hit through Steps 3–4. This is a cheap check (one API call per company, not pe
 hit) and catches most of the dead-link volume before the expensive per-role
 validation in Step 3.5.
 
-## Step 3 — Apply the three must-have filters
+## Step 3 — Apply the four must-have filters
 
 Drop any role that fails any of:
 
@@ -83,6 +83,36 @@ Drop any role that fails any of:
    commute, so onsite/hybrid is fine there specifically. A city restriction
    *outside* the Seattle area still disqualifies a role even if remote isn't
    required elsewhere in the JD.
+4. **Posted/listed within the last 14 days** — the posting's listing date
+   (relative to the date the current run executes) must be 14 days old or
+   less. Get the best available date signal per ATS, in this priority order:
+   - **Lever** — the posting's `createdAt` field (epoch ms) from
+     `api.lever.co/v0/postings/<slug>?mode=json` — this is the true original
+     posting date, the most reliable signal of the four ATS types.
+   - **Ashby** — the `publishedAt` field (ISO-8601) on the job entry from
+     `api.ashbyhq.com/posting-api/job-board/<org-slug>`, when present.
+   - **Greenhouse** — the job's `updated_at` field (ISO-8601) from
+     `boards-api.greenhouse.io/v1/boards/<token>/jobs`. Note this reflects the
+     last edit, not necessarily the original post date — treat it as an
+     approximation and say so in the verification note if the JD looks
+     untouched since posting.
+   - **Workday** — the `postedOn` relative-text field returned by the tenant's
+     jobs-search endpoint (e.g. "Posted 3 Days Ago", "Posted 30+ Days Ago"),
+     or the equivalent text rendered on the page via WebFetch if the JSON
+     field isn't exposed.
+   - If no date signal can be found for a role on any source, treat the
+     4th filter as **inconclusive and drop the role** — consistent with the
+     project's "never ship unverified" rule — rather than guessing it's fresh.
+
+   This filter applies to brand-new finds and to previously-tracked recurring
+   picks alike: a role that is still open but was posted/last-updated more
+   than 14 days ago no longer qualifies, even if it passed on a prior run and
+   even if the employer itself is a reliable recurring source. When a
+   long-tracked recurring pick ages out this way, note it in
+   `resources/sources.md` as "aged out (>14 days), not dead" rather than as a
+   dead/closed role — the two are different conditions and future runs should
+   not conflate them. A role that was reposted/refreshed (new posting date,
+   same or similar title) requalifies normally.
 
 **Citizenship / clearance is NOT a filter.** The candidate is a US citizen.
 Never drop, hold back, or "flag as not shipped" a role because the JD requires
@@ -189,6 +219,7 @@ Sections (in order):
 
 - **Title** — Company `[ENERGY]` / `[SEATTLE]` if applicable
 - **Location**: US-remote, or onsite/hybrid Seattle area (note any state/city restrictions)
+- **Posted**: the listing date (or best-available signal, e.g. "Greenhouse `updated_at`") and how many days old it is as of the report date — must be ≤14 days per the Step 3 filter
 - **Stack match**: which of Linux / Terraform / Ansible / Python / SIEM / observability are explicitly named in the JD
 - **Why it fits**: one line tying the role to the candidate's background
 - **Apply link**: direct JD URL

@@ -19,7 +19,7 @@ excluded these "without confirming eligibility.")
 
 ## Locked filter criteria
 
-A role must hit **ALL three** must-haves to make a shortlist:
+A role must hit **ALL four** must-haves to make a shortlist:
 
 1. **Linux + IaC** — Terraform and/or Ansible explicitly named in the JD.
 2. **Observability / SIEM / security angle** — SIEM, SOAR, detection engineering,
@@ -31,6 +31,16 @@ A role must hit **ALL three** must-haves to make a shortlist:
    "Puget Sound." The candidate can commute to onsite/hybrid roles in this area,
    so remote eligibility is not required for them. A city restriction *outside*
    this area (e.g. "must be in Austin") still disqualifies a role.
+4. **Posted/listed within the last 14 days** — (added 2026-12-07) the role's
+   listing date must be 14 days old or less as of the run date. Use the best
+   available date signal per ATS (Lever `createdAt` > Ashby `publishedAt` >
+   Greenhouse `updated_at` as an approximation > Workday's `postedOn`
+   relative-text field) — see workflow Step 3 for the full lookup order. No
+   date signal found → treat as inconclusive and drop, don't guess it's fresh.
+   This applies to recurring picks too: a role aging past 14 days drops off
+   the shortlist even if the employer/source stays in rotation and the role
+   is still technically open — note it in this file as "aged out (>14 days),
+   not dead" rather than as closed, since those are different conditions.
 
 Nice-to-have (boost a match but not required):
 
