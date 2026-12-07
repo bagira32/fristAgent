@@ -2,7 +2,7 @@
 
 Reusable seed list for the **Cloud / DevOps / SRE — US-Remote or Seattle-area**
 market scan.
-Last reviewed: 2026-11-23.
+Last reviewed: 2026-12-07.
 
 ## Candidate profile (anchors the filter)
 
@@ -127,6 +127,7 @@ on these three; rely on manual/LinkedIn spot-checks only if revisited.
   system following the Feb 2025 acquisition; would need IBM's own Workday tenant to
   search specifically. **Chronosphere also has no standalone board** — folded into
   Palo Alto Networks post-acquisition; no PANW reqs tagged Chronosphere found yet.
+- **Censys (Greenhouse token `censys`) regressed from a top-pick-on-first-appearance source to fully dead as of 2026-12-07**: the recurring pick `8932085002` is confirmed 404, and the entire 20-req board now has ZERO Terraform/Ansible matches at all. No replacement found. Downgrade from "reliable formalized source" back to spot-check-only until a new qualifying role reappears.
 - Infra / edge: Cloudflare, Fastly, GitLab, GitHub. **Fastly's long-standing TOP
   PICK req `8256238` ("Software Engineer, Platform Observability and
   Intelligence") is confirmed CLOSED as of 2026-11-23** (404, absent from the
@@ -134,10 +135,13 @@ on these three; rely on manual/LinkedIn spot-checks only if revisited.
   this scan's history (Terraform+Ansible+Datadog+Grafana+OTel+Prometheus+
   Splunk). No replacement of similar quality found; its 6 remaining Terraform/
   observability-matching reqs are all city-specific-onsite or international —
-  needs a fresh discovery pass if revisited. **GitLab now has a 2nd genuine
-  recurring-watch pick** (`8623389002`, "SRE, Infrastructure Platforms — AMER",
-  found 2026-11-23, held back as redundant with the long-tracked
-  `8889193002`). **Cloudflare's `8263016` ("Senior Software Engineer –
+  needs a fresh discovery pass if revisited. **Correction 2026-12-07: GitLab's long-tracked primary recurring pick
+  `8889193002` ("Cloud Platform Engineer") is confirmed DEAD/404.** Its
+  previously-held-back-as-redundant sibling `8623389002` ("Site Reliability
+  Engineer, Infrastructure Platforms (Intermediate to Staff)", Remote US,
+  Terraform+Kubernetes+observability) is now the formalized primary GitLab
+  pick going forward — reconfirmed live for a 2nd+ consecutive run, shipped
+  2026-12-07. **Cloudflare's `8263016` ("Senior Software Engineer –
   Kubernetes platform") now carries a Remote-US location option** (as of
   2026-11-23, previously Hybrid/Distributed-only) — upgrades it to
   filter-qualifying, though still held back as redundant with the shipped
@@ -317,6 +321,22 @@ as a reliable recurring Seattle pick.
   posting renders an empty SPA via WebFetch (same known limitation as
   Crusoe/Paxos/TENEX.AI on Ashby) — use the Ashby JSON API's `descriptionPlain`
   field for validation instead.
+- **Horizon3.ai** — Ashby org slug `horizon3ai` (not `horizon3`/`horizon3-ai`,
+  both 404). **NEW source, 2026-12-07**, found via a fresh discovery sweep.
+  Autonomous-pentest/cybersecurity company (NodeZero platform); unusually
+  large 203-req board for its size. 4 qualifying roles found on first sweep —
+  recurring candidates to re-check each run: `64a3a2aa-eeed-4f86-95ca-716108e507a4`
+  ("Senior/Staff Site Reliability Engineer", Terraform+Datadog+Grafana+
+  observability, strongest, shipped TOP PICK), `079c71cc-2203-46da-97d2-
+  e39a6e9eb8c9` ("Senior/Staff Platform Engineer", Terraform+Datadog+
+  observability+telemetry, shipped), `ec9a5ca0-2a2d-4e1a-b338-4264cce36a9b`
+  ("Federal Platform Engineer", Terraform+Ansible+Datadog+telemetry,
+  `[US-CITIZEN]`/`[CLEARANCE]` — "ability to gain" TS, not active-at-hire —
+  held back this run as redundant with the 2 shipped picks), `2ee80b22-b450-
+  48fb-b401-cd9cd7f28422` ("Cloud Security Engineer", weakest/most redundant,
+  held back). Per-job Ashby detail endpoint likely 401s/empty-SPA like other
+  Ashby orgs — use the list endpoint's `descriptionPlain` field for validation,
+  same pattern as Crusoe/Paxos/TENEX.AI/Iterable.
 
 ### Demoted to spot-check-only 2026-10-26 (5th consecutive non-qualifying run)
 
@@ -392,6 +412,22 @@ For WebSearch / Google:
 - Re-review this file quarterly — employers shut down hiring or change ATS hosts.
 - If a company appears 3+ runs in a row with no qualifying role, drop it.
 - Add new finds under the right section; keep alphabetical inside each group.
+
+### From 2026-12-07 run
+
+- **1 brand-new qualifying source**: **Horizon3.ai** (Ashby org slug `horizon3ai`, autonomous-pentest/cybersecurity, see Newly formalized section above) — 4 qualifying roles found via a fresh discovery sweep, 2 shipped as top picks, 2 held back for redundancy. Also resolved a new non-qualifying token: **MOXFIVE** (Ashby org slug `moxfive`, DFIR/incident-response consultancy, 14 reqs, 0 qualifying).
+- **Major infrastructure finding: Workday was platform-wide rate-limited this session** (HTTP 429 / Cloudflare challenge) across EVERY `myworkdayjobs.com` tenant queried — CrowdStrike, F5, Red Hat, Palo Alto Networks, SUSE, Workiva, Leidos, Sunrun, Duke Energy, and a Constellation tenant-guess probe all hit it, on both WebFetch and the JSON API. This blocked validation of 7 previously-shippable recurring picks (CrowdStrike `R30292`, F5 `RP1038966`, and all 6 Leidos picks: `R-00197465`, `R-00197276`, `R-00197231`, `R-00197800`, `R-00197235`, `R-00196293`) — **none confirmed dead, just unvalidatable this run**. Re-check all of these fresh next run before reading any as a real regression; this looks session-specific, distinct from the usual per-tenant 422/403 flakes.
+- **GitLab's long-tracked primary pick `8889193002` confirmed dead**, superseded by `8623389002` (see corrected entry above) — GitLab remains a top-yield reliable source either way.
+- **Grafana Labs broke its multi-run presales-only pattern** with a genuine hands-on infra/security hit, `6281742004` (see corrected entry above) — first non-false-positive Grafana Labs role in this scan's history.
+- **Censys regressed from top-pick-on-first-appearance to fully dead** in a single run — recurring pick `8932085002` 404'd and its entire board now has zero Terraform/Ansible matches (see corrected entry above). A reminder that "newly formalized" sources need re-confirmation, not blind trust, even right after a strong first appearance.
+- **Cloudflare's `8263016` Remote-US location option flip-flopped back present again** (3rd flip-flop observed) — still held back as redundant with the shipped Storage Platform pick, continue treating as structurally unstable rather than a settled state either way.
+- **Zscaler shipped zero for a 4th consecutive run** (366 reqs, all onsite-Santa-Clara/Crystal-City-clearance/international) — now past the 3-strikes threshold; recommend demoting to spot-check-only next run.
+- **Blackpoint Cyber unresolvable for a 3rd consecutive run** — no ATS token found across Greenhouse/Lever/Ashby guesses. Per the 3-strikes convention, recommend dropping from active discovery-sweep rotation; revisit only on a specific fresh lead.
+- **Nordstrom Tech's keyword search returned zero results this run** (board itself still reachable, 200) — not a new dead end, just no current match; re-check next run.
+- **Paxos's closest miss**: "Data Platform Engineer" (Terraform only, no Ansible, Remote-**India**) — 11th consecutive non-qualifying run, stays demoted to spot-check-only.
+- **Octopus/Kraken**: board grew slightly to 158 postings (from 150) — quick existence-check only per the monthly-cadence decision, full scan still due mid-December.
+- **Tesla Energy**: 403 for a 12th+ consecutive run. **LinkedIn**: 0 direct `linkedin.com/jobs` URLs, 11th+ consecutive structural indexing gap. **Amazon/Microsoft/T-Mobile/GitHub**: egress-blocked, 11th consecutive run, no change.
+- Reviewed 2026-11-30 → 2026-12-07.
 
 ### From 2026-11-30 run
 
@@ -521,6 +557,7 @@ For WebSearch / Google:
 
 ### From 2026-10-12 run
 
+- **Grafana Labs' first genuine non-presales qualifying role found 2026-12-07**: "Senior Software Engineer, Platform InfraSec | US | Remote" (`6281742004`, Terraform+Observability+Grafana+Python, cloud IAM/K8s RBAC/secrets management) — breaks a multi-run pattern where this employer only surfaced presales/Solutions-Engineering false positives. Shipped and worth tracking as a recurring pick going forward. The 2 previously-flagged presales hits (`6261289004` Staff Field Engineer, `6227875004` Staff SWE-Application Core Services) remain held back, unchanged.
 - **Snyk's board moved off Greenhouse to Ashby** — org slug `snyk`
   (`api.ashbyhq.com/posting-api/job-board/snyk`, 22 reqs, 0 qualifying yet).
   The old Greenhouse token still 404s cleanly; this is a real migration, not
