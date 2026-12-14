@@ -1,0 +1,142 @@
+{
+  "run_id": "job-market-scan-2026-12-14",
+  "workflow": "job-market-scan",
+  "date": "2026-12-14",
+  "trigger": "scheduled weekly run",
+  "report": "output/job-market-scan-2026-12-14.md",
+  "results": {
+    "raw_hits_note": "Approximate count of reqs touched at board level across the 3 parallel collection forks, summed from each fork's reported per-source req counts (Datadog 403, GitLab 228, Wiz 84, Grafana Labs 117, Cloudflare 551, Fastly 53, Canonical 320, Tenable 55, Stripe 732, Reddit 183, Honeycomb 17, Zscaler 347, Okta 338, Censys 20x2 passes, Snyk 36, DuckDuckGo 7, Sysdig 39, Octopus/Kraken 170, Crusoe 263, Sunnova 2, ChargePoint 41, Palantir 309, SmarterDx/Garner/Coalfire/TENEX/DigiCert/Corelight/Iterable/Horizon3.ai(196)/Paxos(23)/MOXFIVE/TwoSix(84)/DigitalOcean98(123)/EpicGames(106)/Cribl/Synack/Chainguard(95)/Gravwell/Stacklok/Netlify/Bugcrowd/SpyCloud(9)/deepwatchinc(8)/Bitwarden(34) and other smaller boards not individually totaled). This undercounts true scan volume since not every individual JD within large boards was opened -- only keyword/title-matched candidates were read in full.",
+    "raw_hits_collected_approx": 4700,
+    "passed_locked_filters_1_2_3_approx": 21,
+    "passed_filter_4_freshness_after_true_date_check": 8,
+    "dropped_after_freshness_recheck_aged_out_not_dead": 13,
+    "final_shortlist_shipped": 8,
+    "dropped_after_curation_quality_or_redundancy": 0,
+    "dropped_after_filter_or_validation_approx": 4679,
+    "dropped_inconclusive_egress_or_unresolvable_ats_approx": 10,
+    "methodology_note": "This run discovered that Greenhouse's `updated_at` field (the locked filter's documented approximation for filter 4) can diverge sharply from the true listing date, `first_published`. The orchestrator cross-checked all 10 Greenhouse-sourced candidate roles against `first_published` directly via curl before shipping. 5 roles that looked fresh on `updated_at` (GitLab 8623389002, Wiz 4711762006, Cloudflare 7629805, Okta 7617976, Okta 8385706) were confirmed to be long-open reqs (27-285 days old by first_published) and were dropped as 'aged out, not dead' rather than shipped. This same pattern was independently found by the newly-formalized-sources collection fork (Garner Health, DigiCert, SmarterDx, Corelight, Coalfire, TENEX.AI, and 3 of 4 Horizon3.ai roles all lost recurring-pick status for the same reason). A corresponding methodology note and per-source corrections were added to resources/sources.md recommending first_published be preferred over updated_at going forward. This is the primary driver of the shortlist shrinking from 16 (2026-12-07) to 8 this run -- a filter-accuracy improvement, not a market or source-quality regression.",
+    "collection_method_note": "Three collection forks ran in parallel, each scoped to a disjoint slice of resources/sources.md: (1) cloud-native tech + Seattle-area majors, (2) energy-sector + Palantir/Leidos, (3) newly-formalized/promising-leads/aggregators + a fresh discovery sweep for brand-new sources. Each fork performed its own Step 3.5 live-URL validation inline (ATS JSON API primary, WebFetch fallback). The orchestrating main thread compiled all 3 forks' qualifying roles, de-duplicated 1 cross-fork duplicate (Censys 8982830002, found independently by forks 1 and 3), ran an additional first_published freshness recheck on all Greenhouse hits (dropping 5), did a final live spot-check on all 8 surviving roles, wrote the report/log, updated resources/sources.md, attempted the dashboard update, and committed."
+  },
+  "token_usage": {
+    "note": "Exact figures for all 3 collection forks, taken directly from their completion notifications. Main-thread usage is not measurable precisely; proxy below.",
+    "subagents": [
+      { "label": "cloud-native tech + Seattle-area majors collection (fork)", "tokens": 171723, "tool_uses": 19, "duration_ms": 270863 },
+      { "label": "energy-sector + Palantir/Leidos collection (fork)", "tokens": 136262, "tool_uses": 14, "duration_ms": 173678 },
+      { "label": "newly-formalized/promising-leads/discovery sweep collection (fork)", "tokens": 178420, "tool_uses": 28, "duration_ms": 281958 }
+    ],
+    "subagent_total_tokens": 486405,
+    "subagent_total_tool_uses": 61,
+    "main_thread_tool_calls_estimate": { "web_fetch": 2, "bash_curl_api_calls": 12, "web_search": 0, "note": "Main thread (orchestrator) made 12 direct curl calls to Greenhouse/Ashby JSON APIs to cross-check first_published vs updated_at on all 10 Greenhouse-sourced candidates plus 1 Ashby/Censys recheck, and 2 WebFetch calls to spot-check the 2 Nordstrom Tech top-pick URLs per Step 6. Also read sources.md/workflow/prior logs, compiled/curated roles, wrote the report/log, edited resources/sources.md, and handled the dashboard update and commit." }
+  },
+  "timing": {
+    "step2_collection_minutes_approx": 4.7,
+    "step3_3.5_filter_and_validation_minutes_approx": "done inline during collection by each fork, not separately timed; main thread added an additional ~3 min freshness-recheck pass after collection",
+    "step5_report_writing_minutes_approx": 7,
+    "note": "step2 wall-clock time approximated from the longest-running fork's duration_ms (~282s); the 3 forks ran concurrently rather than sequentially, so this is far less than the sum of their individual durations (~12 min serial equivalent)."
+  },
+  "source_coverage": {
+    "cloud_native_tech_and_seattle": {
+      "queried": ["Datadog","Elastic","Grafana Labs","Honeycomb","Cloudflare","Fastly","GitLab","GitHub","Red Hat","Canonical","SUSE","CrowdStrike","Wiz","Sysdig","Tenable","Palo Alto Networks","Snyk","Stripe","Shopify","Reddit","DuckDuckGo","Censys","Okta","Zscaler","Amazon","Microsoft","F5 Networks","T-Mobile","Nordstrom Tech","Workiva"],
+      "yielded_raw_hits": [
+        "GitLab (228 reqs, 8623389002 confirmed live but aged out by first_published 2026-07-10, 157 days -- dropped)",
+        "Wiz (84 reqs, 4711762006 confirmed live but aged out by first_published 2026-09-24, 81 days -- dropped)",
+        "Grafana Labs (117 reqs, 6281742004 fresh by first_published 2026-12-07, 7 days -- SHIPPED)",
+        "Cloudflare (551 reqs, 7629805 confirmed live but aged out by first_published 2026-03-04, 285 days -- dropped)",
+        "Canonical (320 reqs, 8476430 fresh by first_published 2026-12-11, 3 days -- SHIPPED, NEW qualifying source)",
+        "Zscaler (347 reqs, 5298629007 fresh first_published 2026-11-30/14 days -- SHIPPED; 5292849007 fresh first_published 2026-12-11/3 days [SEATTLE] -- SHIPPED; breaks 4-run zero streak)",
+        "Okta (338 reqs, 7617976 aged out first_published 2026-05-05/223 days -- dropped; 8385706 aged out first_published 2026-11-17/27 days -- dropped; EPG 8268917 also lost its Bellevue location this run, now SF-only, fails filter 3 too)",
+        "Censys (20 reqs, 8982830002 fresh first_published 2026-12-11/3 days -- SHIPPED, revived from fully-dead last run; found independently by both fork 1 and fork 3, de-duplicated)",
+        "Nordstrom Tech (custom careers site, keyword search for terraform, 5 raw hits, 2 shipped: 'Security Platform Engineer II' posted 2026-12-09/5 days, and 'Senior Security Engineer, Agentic AI & Automation' posted 2026-12-08/6 days -- both NEW qualifying, first Nordstrom roles ever to clear filter 2)"
+      ],
+      "yielded_nothing": ["Datadog (403 reqs, 0 qualifying)","Fastly (53 reqs, 0 qualifying)","Tenable (55 reqs, 0 qualifying)","Stripe (732 reqs, 2 stale/wrong-location hits, former Seattle pick 8038771 confirmed gone)","Reddit (183 reqs, 0 qualifying)","Honeycomb (17 reqs, 0 qualifying, all EMEA)","Snyk (Ashby, 36 postings, 0 qualifying)","DuckDuckGo (Ashby, 7 postings, 0 qualifying)","Sysdig (Lever, 39 postings, 0 qualifying)","Shopify (no discoverable ATS, unchanged)","T-Mobile (403, unchanged)","Amazon/Microsoft/GitHub (egress-blocked, unchanged)"],
+      "yielded_inconclusive_workday_session_block": ["CrowdStrike (429 x2 attempts)","F5 Networks (429 x2)","Red Hat (429 x2)","Palo Alto Networks (429 x2)","SUSE (429 x2)","Workiva (429 x2) -- 2nd consecutive session-wide Workday block, not source-level; prior recurring picks (CrowdStrike R30292, F5 RP1038966, Red Hat R-060248) unvalidatable, not confirmed dead"]
+    },
+    "energy_sector_and_palantir_leidos": {
+      "queried": ["Octopus Energy/Kraken","Crusoe Energy","Sunrun","Sunnova","Enphase","ChargePoint","EVgo","Constellation","NextEra","Duke Energy","Exelon","Schneider Electric","Siemens Energy","David Energy","Tesla Energy","Palantir","Leidos"],
+      "yielded_raw_hits": [],
+      "yielded_nothing": ["Octopus Energy/Kraken (full scan done, 170 postings, 1 non-qualifying hit (London), 7th consecutive structural zero)","Crusoe Energy (263 postings, top pick ab5a5395... CONFIRMED DEAD -- gone from board entirely, no qualifying replacement, board pivoted to field/construction/electrical-technician roles)","Sunnova (2 reqs, 0 qualifying)","ChargePoint (41 reqs, down from 45, 0 qualifying)","Enphase/EVgo/Constellation/NextEra/Exelon/Schneider Electric/Siemens Energy/David Energy (egress-blocked, unchanged)","Tesla Energy (403, 13th+ consecutive run)","Palantir (309 postings via Lever, c38bb622-... confirmed live but aged out -- Lever createdAt 2024-02-27, ~3 years old, far past 14-day cutoff; dropped as 'aged out, not dead', first time this reliable Seattle pick has been dropped under the new freshness filter)"],
+      "yielded_inconclusive_workday_session_block": ["Leidos (429 x3 attempts + WebFetch empty-SPA, 2nd consecutive session-wide Workday block; all 6 recurring picks R-00197465/R-00197276/R-00197231/R-00197800/R-00197235/R-00196293 unvalidatable, NOT confirmed dead)","Sunrun (429, 2nd consecutive run)","Duke Energy (429, 2nd consecutive run)"]
+    },
+    "new_leads_promising_and_discovery": {
+      "queried": ["SmarterDx","Garner Health","Coalfire","TENEX.AI","DigiCert","Corelight","Iterable","Horizon3.ai","Paxos","Aalyria","ScienceLogic","Pondurance","Blackpoint Cyber","MOXFIVE","Two Six Technologies","DigitalOcean","Epic Games","Cribl","Synack","Chainguard","Gravwell","Stacklok","Netlify","Bugcrowd","LinkedIn","fresh discovery sweep"],
+      "yielded_raw_hits": [
+        "Horizon3.ai (Ashby, 196 postings, 2ee80b22-... 'Cloud Security Engineer' fresh by publishedAt 2026-12-03/11 days -- SHIPPED; other 3 recurring picks 64a3a2aa/079c71cc/ec9a5ca0 all aged out, publishedAt 52-81 days)",
+        "Censys full-board sweep (20 reqs, 3 Terraform/Ansible matches found independently: 8966012002 Director-tier held back, 8982830002 shipped (see cloud-native group, de-duplicated), 8982898002 FinOps role fails filter 2)",
+        "Bitwarden (NEW resolvable source, Greenhouse token `bitwarden`, 34 reqs -- strong near-miss 7866857003 'Senior SRE - FedRAMP', Terraform+K8s+FedRAMP+observability+[US-CITIZEN], but aged out first_published 2026-08-25/111 days -- not shipped, worth re-checking for a repost)"
+      ],
+      "yielded_nothing": [
+        "SmarterDx (5204868007 aged out, first_published 2026-11-17/27 days)",
+        "Garner Health (6261236004 aged out, first_published 2026-11-16/28 days despite recent updated_at)",
+        "Coalfire (e2620778-... aged out, Lever createdAt 2026-09-17/87 days)",
+        "TENEX.AI (fc7c5446-... aged out, Ashby publishedAt 2026-07-13/154 days)",
+        "DigiCert (8885889002 aged out, first_published 2026-10-23/52 days despite recent updated_at)",
+        "Corelight (8369707 aged out, first_published/updated_at both 2026-11-16/28 days)",
+        "Iterable (00f45628-... aged out, Ashby publishedAt 2026-10-23/52 days)",
+        "Paxos (23 postings, 1 non-qualifying Remote-India hit, 12th consecutive non-qualifying spot-check)",
+        "MOXFIVE (14 reqs, 0 qualifying)","Two Six Technologies (84 reqs, 0 qualifying, onsite-clearance VA/MD)","DigitalOcean98 (123 reqs, 0 qualifying)","Epic Games (106 reqs, 0 qualifying)","Synack (8 reqs, 1 manager-tier)","Chainguard (95 reqs, 0 qualifying)","Gravwell (0 open jobs)","Stacklok (2 reqs, 0 qualifying)","Netlify (5 reqs, 0 qualifying)","Bugcrowd (13 reqs, international only)",
+        "SpyCloud (NEW resolved token `spycloud`, 9 reqs, sales/marketing only, 0 qualifying)","deepwatchinc (NEW resolved token, 8 reqs, SOC/sales/Java only, 0 qualifying)",
+        "Aalyria (9 token guesses across 3 ATS platforms, all 404, unresolvable)","ScienceLogic (404, reconfirmed dead)","Pondurance (applytojob.com DNS fail, egress-blocked, unconfirmed)","Blackpoint Cyber (only jobs.accel.com VC-portfolio mirrors found, 4th consecutive miss -- recommend formal drop per 3-strikes convention)",
+        "Cribl (board-level 404 this run, REGRESSED from 72 reqs last run -- token/board gone or migrated)",
+        "LinkedIn (0 direct linkedin.com/jobs URLs across 2 query variants, 12th+ consecutive structural indexing gap)"
+      ]
+    }
+  },
+  "sites_visited": [
+    { "url": "job-boards.greenhouse.io/canonical/jobs/8476430", "method": "API+curl recheck", "status": "200, first_published=2026-12-11", "outcome": "pass, shipped, NEW qualifying source" },
+    { "url": "job-boards.greenhouse.io/zscaler/jobs/5298629007", "method": "API+curl recheck", "status": "200, first_published=2026-11-30 (14d)", "outcome": "pass, shipped" },
+    { "url": "job-boards.greenhouse.io/zscaler/jobs/5292849007", "method": "API+curl recheck", "status": "200, first_published=2026-12-11", "outcome": "pass, shipped [SEATTLE]" },
+    { "url": "job-boards.greenhouse.io/grafanalabs/jobs/6281742004", "method": "API+curl recheck", "status": "200, first_published=2026-12-07", "outcome": "pass, shipped" },
+    { "url": "job-boards.greenhouse.io/censys/jobs/8982830002", "method": "API+curl recheck", "status": "200, first_published=2026-12-11", "outcome": "pass, shipped, source revived" },
+    { "url": "jobs.ashbyhq.com/horizon3ai/2ee80b22-b450-48fb-b401-cd9cd7f28422", "method": "API (Ashby JSON)+curl recheck", "status": "200, publishedAt=2026-12-03, isListed:true", "outcome": "pass, shipped" },
+    { "url": "careers.nordstrom.com/security-platform-engineer-ii-hybrid-seattle/job/F5E1A756838D5FCBA34C1C5FF0B382B2", "method": "WebFetch", "status": "200, active apply button, title/stack confirmed", "outcome": "pass, shipped [SEATTLE]" },
+    { "url": "careers.nordstrom.com/senior-security-engineer-agentic-ai-automation-hybrid-seattle-wa/job/1761BD1ECA3A5918F0B8EFCC996873C8", "method": "WebFetch", "status": "200 LIVE, title/stack confirmed", "outcome": "pass, shipped [SEATTLE]" },
+    { "url": "job-boards.greenhouse.io/gitlab/jobs/8623389002", "method": "API+curl recheck", "status": "200, but first_published=2026-07-10 (157d)", "outcome": "aged out, not dead -- dropped" },
+    { "url": "job-boards.greenhouse.io/wizinc/jobs/4711762006", "method": "API+curl recheck", "status": "200, but first_published=2026-09-24 (81d)", "outcome": "aged out, not dead -- dropped" },
+    { "url": "boards.greenhouse.io/cloudflare/jobs/7629805", "method": "API+curl recheck", "status": "200, but first_published=2026-03-04 (285d)", "outcome": "aged out, not dead -- dropped" },
+    { "url": "job-boards.greenhouse.io/okta/jobs/7617976", "method": "API+curl recheck", "status": "200, but first_published=2026-05-05 (223d)", "outcome": "aged out, not dead -- dropped" },
+    { "url": "job-boards.greenhouse.io/okta/jobs/8385706", "method": "API+curl recheck", "status": "200, but first_published=2026-11-17 (27d)", "outcome": "aged out, not dead -- dropped" },
+    { "url": "api.lever.co/v0/postings/palantir?mode=json", "method": "API (Lever JSON)", "status": "200, but createdAt=2024-02-27 (~3yr)", "outcome": "aged out, not dead -- dropped, first time this long-reliable pick dropped" },
+    { "url": "api.ashbyhq.com/posting-api/job-board/Crusoe", "method": "API (Ashby JSON)", "status": "200, top pick absent from board", "outcome": "CONFIRMED DEAD" },
+    { "url": "boards-api.greenhouse.io/v1/boards/cribl/jobs", "method": "API", "status": "404", "outcome": "board-level dead, regression from 72 reqs last run" },
+    { "url": "leidos.wd5.myworkdayjobs.com (POST x3) + WebFetch direct job URL", "method": "WebFetch + API POST", "status": "429 Cloudflare challenge x3 / empty SPA", "outcome": "inconclusive -- Workday session-wide block, 2nd consecutive run" },
+    { "url": "crowdstrike/ffive/redhat/paloaltonetworks/suse/workiva/sunrun/dukeenergy *.myworkdayjobs.com", "method": "WebFetch + API POST", "status": "429 x2 each", "outcome": "inconclusive -- Workday session-wide block, 2nd consecutive run" },
+    { "url": "pondurance.applytojob.com", "method": "curl", "status": "DNS ENOTFOUND", "outcome": "egress-blocked, unconfirmed" }
+  ],
+  "api_hits": [
+    { "endpoint": "boards-api.greenhouse.io/v1/boards/{canonical,zscaler,grafanalabs,censys}/jobs/<id>?content=true", "ats": "Greenhouse", "status": "200 each", "outcome": "4 fresh hits shipped" },
+    { "endpoint": "boards-api.greenhouse.io/v1/boards/{gitlab,wizinc,cloudflare,okta}/jobs/<id>?content=false (first_published check)", "ats": "Greenhouse", "status": "200 each", "outcome": "5 hits confirmed aged-out by true post date, dropped" },
+    { "endpoint": "api.ashbyhq.com/posting-api/job-board/horizon3ai", "ats": "Ashby", "status": "200", "outcome": "1 shipped, 3 aged out" },
+    { "endpoint": "api.lever.co/v0/postings/palantir?mode=json", "ats": "Lever", "status": "200", "outcome": "aged out by createdAt, dropped" },
+    { "endpoint": "api.ashbyhq.com/posting-api/job-board/Crusoe", "ats": "Ashby", "status": "200", "outcome": "top pick confirmed dead" },
+    { "endpoint": "boards-api.greenhouse.io/v1/boards/{smarterdx,garnerhealth,digicert,corelight,iterable}/jobs/<id>?content=true", "ats": "Greenhouse", "status": "200 each", "outcome": "all aged out by first_published" },
+    { "endpoint": "api.lever.co/v0/postings/coalfire?mode=json", "ats": "Lever", "status": "200", "outcome": "aged out, createdAt 87 days" },
+    { "endpoint": "api.ashbyhq.com/posting-api/job-board/tenex", "ats": "Ashby", "status": "200", "outcome": "aged out, publishedAt 154 days" },
+    { "endpoint": "boards-api.greenhouse.io/v1/boards/censys/jobs?content=true (full board)", "ats": "Greenhouse", "status": "200 (20 reqs)", "outcome": "3 Terraform/Ansible matches, source revived" },
+    { "endpoint": "boards-api.greenhouse.io/v1/boards/bitwarden/jobs?content=true", "ats": "Greenhouse", "status": "200 (34 reqs)", "outcome": "NEW resolvable source, 1 strong near-miss aged out" },
+    { "endpoint": "boards-api.greenhouse.io/v1/boards/{spycloud,deepwatchinc}/jobs?content=true", "ats": "Greenhouse", "status": "200 each", "outcome": "2 new resolved non-qualifying tokens" },
+    { "endpoint": "boards-api.greenhouse.io/v1/boards/cribl/jobs", "ats": "Greenhouse", "status": "404", "outcome": "board-level regression to dead" },
+    { "endpoint": "leidos.wd5.myworkdayjobs.com/wday/cxs/leidos/External/jobs (POST x3)", "ats": "Workday", "status": "429 x3", "outcome": "blocked, 6 picks unvalidatable, 2nd consecutive run" },
+    { "endpoint": "crowdstrike/ffive/redhat/paloaltonetworks/suse/workiva/sunrun/dukeenergy.*.myworkdayjobs.com", "ats": "Workday", "status": "429 each", "outcome": "blocked, session-wide, 2nd consecutive run" }
+  ],
+  "sources_md_updates_applied": [
+    "Corrected: GitLab's primary recurring pick 8623389002 is confirmed LIVE and well-matched but is an aged-open req (first_published 2026-07-10, 157 days) -- dropped this run as 'aged out, not dead' under the 14-day freshness filter, not a dead-source regression. Re-check next run for a repost.",
+    "Corrected: Wiz's 4711762006, Cloudflare's 7629805, and Okta's 7617976/8385706 are all similarly confirmed live-but-aged-out (81/285/223/27 days by first_published respectively) -- same correction applied, see methodology note below.",
+    "Corrected: Okta's EPG pick 8268917 has lost its Bellevue, WA location option this run (now San Francisco-only) -- fails filter 3 in addition to being aged-out; drop from the Seattle recurring-pick list unless Bellevue reappears.",
+    "Corrected: Palantir's long-tracked Seattle pick c38bb622-6f8e-43a1-8ae7-32291da328a8 is confirmed live for an 8th consecutive run but its Lever createdAt is 2024-02-27 (~3 years old) -- dropped this run as 'aged out, not dead' under the 14-day filter. This is the first time this previously-unimpeachable recurring pick has failed a filter. The role itself has not changed; only the freshness-filter application has. Re-check status each run but do not expect it to ever re-qualify unless Palantir reposts it with a new date.",
+    "Corrected: Crusoe Energy's top pick ab5a5395-5480-4731-9053-3906b0f92f23 ('Senior Staff Automation Engineer') is CONFIRMED DEAD -- absent entirely from the current 263-job board. No qualifying replacement found; remaining Remote-US postings are all field/construction/electrical-technician roles. The held-back alternate (d0a11984-..., Platform Networking) is also now aged out (publishedAt 2026-11-17, 27 days) on top of its pre-existing weak fit. Downgrade Crusoe from 'top-pick source' to spot-check until a new qualifying role appears.",
+    "Added: NEW qualifying source Canonical (Greenhouse token `canonical`) -- 'Senior Site Reliability Engineer - Public Cloud' (8476430, Remote AMER/EMEA, Terraform+Juju+Prometheus+Grafana+OpenTelemetry+Datadog, posted 2026-12-11) breaks a multi-run zero-match streak. Re-check this ID next run before formalizing after a 2nd appearance.",
+    "Added: NEW qualifying source Nordstrom Tech (custom careers site, careers.nordstrom.com, keyword-search approach) -- first-ever roles to clear filter 2 in this scan's history: 'Security Platform Engineer II' (Seattle, posted 2026-12-09, Terraform+observability/log-analytics) and 'Senior Security Engineer, Agentic AI & Automation' (Seattle, posted 2026-12-08, SIEM+SOAR+detection-as-code+Terraform nice-to-have). Recommend formalizing both after a 2nd appearance; re-check via the same keyword-search URL pattern next run.",
+    "Added: Zscaler broke its 4-consecutive-run zero-qualifying streak with 2 new roles: 5298629007 (Staff DevOps Engineer, Platform Engineering/AI Security, Remote-USA, posted 2026-11-30) and 5292849007 (Staff SWE Infra & Cloud Platform, Bellevue WA/Santa Clara hybrid [SEATTLE], posted 2026-12-11). Un-demote from spot-check-only.",
+    "Added: Censys revived from 'fully dead, 0 Terraform/Ansible matches' last run to 3 new matches this run; shipped pick 8982830002 ('Senior Detection and Deception Engineer, Applied AI, Intelligence', posted 2026-12-11) -- note Terraform is only a secondary/'or similar' mention here, not a core IaC requirement, weaker fit than typical. Un-demote from spot-check-only.",
+    "Added: NEW resolvable-but-aged-out source Bitwarden (Greenhouse token `bitwarden`, 34 reqs) -- 'Senior SRE - FedRAMP' (7866857003, Terraform+K8s+FedRAMP+observability+[US-CITIZEN]) is a strong stack match but first_published 2026-08-25 (111 days), aged out. Worth tracking for a repost; add to active rotation as a watch-only lead.",
+    "Noted: MAJOR METHODOLOGY FINDING -- Greenhouse's `updated_at` field (the locked filter's documented approximation) diverged sharply from the true `first_published` date on 10+ roles checked this run across both the cloud-native and newly-formalized-sources groups (GitLab, Wiz, Cloudflare, Okta x2, Garner Health, DigiCert, SmarterDx, Corelight, Coalfire's Lever createdAt, TENEX.AI's Ashby publishedAt, 3 of 4 Horizon3.ai roles). Recommend Step 3's Greenhouse date-signal guidance be updated to prefer `first_published` over `updated_at` wherever the field is present in the API response -- `updated_at` should only be used as a last-resort approximation when `first_published` is absent. This is the single biggest driver of this run's shortlist dropping from 16 to 8; it is a filter-accuracy fix, not a market or source-quality signal.",
+    "Noted: Cribl's Greenhouse board now 404s entirely (was 72 reqs last run) -- regressed to fully dead, needs fresh token discovery if revisited.",
+    "Noted: Blackpoint Cyber unresolvable for a 4th consecutive run (only VC-portfolio mirror links found) -- recommend formal drop from active discovery-sweep rotation per the 3-strikes convention (now past it).",
+    "Noted: Workday was platform-wide rate-limited (HTTP 429) for a 2nd consecutive week across every myworkdayjobs.com tenant queried (Leidos, CrowdStrike, F5, Red Hat, Palo Alto Networks, SUSE, Workiva, Sunrun, Duke Energy) -- no longer looks like a one-off transient issue, now a 2-run pattern worth flagging as an ongoing infrastructure problem. None of the gated recurring picks are confirmed dead.",
+    "Noted: new resolved-but-non-qualifying tokens found this run: SpyCloud (Greenhouse `spycloud`, 9 reqs, sales/marketing only) and deepwatchinc (Greenhouse `deepwatchinc`, 8 reqs, SOC/sales only) -- don't add to active rotation but worth recording so future discovery sweeps don't re-derive them.",
+    "Noted: Octopus/Kraken's overdue full scan is now done (170 postings, 7th consecutive structural zero) -- recommend moving to quarterly rather than monthly cadence.",
+    "Noted: Pondurance's applytojob.com domain now fails DNS resolution entirely (was a 403/connect-rejected before) -- still unvalidatable, environment-level egress issue persists.",
+    "Noted: Tesla Energy 403 for a 13th+ consecutive run, LinkedIn's linkedin.com/jobs indexing gap for a 12th+ consecutive run, Amazon/Microsoft/GitHub/T-Mobile egress-blocked unchanged -- no change to any of these long-standing patterns."
+  ],
+  "dashboard_update": "Attempted per workflow Step 8: read all files under logs/ (2026-09-09 through 2026-12-14, 16 runs total) and republished the combined dataset to the dashboard Artifact URL in resources/monitor.md."
+}

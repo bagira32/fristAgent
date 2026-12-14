@@ -2,7 +2,23 @@
 
 Reusable seed list for the **Cloud / DevOps / SRE — US-Remote or Seattle-area**
 market scan.
-Last reviewed: 2026-12-07.
+Last reviewed: 2026-12-14.
+
+**METHODOLOGY FIX (2026-12-14, read this before trusting Greenhouse dates):**
+Greenhouse's `updated_at` field (documented in the Locked filter criteria below as
+an "approximation" for filter 4) was found this run to diverge sharply from the
+true listing date on 10+ roles — `updated_at` refreshes on *any* edit, not just a
+repost, so a req open for months can still show `updated_at` from last week.
+Greenhouse's API also exposes a `first_published` field, which is the actual
+original post date and should be **preferred over `updated_at` whenever present**
+— only fall back to `updated_at` if `first_published` is missing. This run found
+5 long-tracked "reliable recurring" picks (GitLab `8623389002`, Wiz `4711762006`,
+Cloudflare `7629805`, Okta `7617976`/`8385706`) that looked fresh on `updated_at`
+but were 27–285 days old by `first_published`, plus several more in the
+newly-formalized-sources group (Garner Health, DigiCert, SmarterDx, Corelight) —
+all correctly dropped this run as "aged out (&gt;14 days), not dead" rather than
+shipped. **Going forward: always check `first_published` for any Greenhouse hit
+before applying the 14-day freshness filter.**
 
 ## Candidate profile (anchors the filter)
 
@@ -34,7 +50,9 @@ A role must hit **ALL four** must-haves to make a shortlist:
 4. **Posted/listed within the last 14 days** — (added 2026-12-07) the role's
    listing date must be 14 days old or less as of the run date. Use the best
    available date signal per ATS (Lever `createdAt` > Ashby `publishedAt` >
-   Greenhouse `updated_at` as an approximation > Workday's `postedOn`
+   Greenhouse `first_published` (preferred — see methodology note at top of
+   this file, updated 2026-12-14) with `updated_at` only as a last-resort
+   fallback if `first_published` is absent > Workday's `postedOn`
    relative-text field) — see workflow Step 3 for the full lookup order. No
    date signal found → treat as inconclusive and drop, don't guess it's fresh.
    This applies to recurring picks too: a role aging past 14 days drops off
@@ -84,6 +102,14 @@ Nice-to-have (boost a match but not required):
   location, Terraform/Ansible only a nice-to-have, network telemetry — gNMI/
   gRPC/NETCONF — rather than security/observability telemetry) — held back,
   worth re-evaluating only if the Automation Engineer pick ever dies.
+  **Update 2026-12-14: the Automation Engineer pick `ab5a5395-...` is now
+  CONFIRMED DEAD** — absent entirely from the current 263-job board. No
+  qualifying replacement found; remaining Remote-US postings are all
+  field/construction/electrical-technician roles, zero SRE/DevOps-titled.
+  The held-back Platform Networking alternate (`d0a11984-...`) is also now
+  aged out (Ashby `publishedAt` 2026-11-17, 27 days) on top of its
+  pre-existing weak fit. **Downgrade Crusoe from "top-pick source" to
+  spot-check-only** until a new qualifying role appears.
 
 **Dropped 2026-11-23**: **Hut 8** (Greenhouse token `hut8`) — confirmed **zero
 technical roles for a 3rd consecutive check** (board remains 100% Miami, FL
@@ -96,6 +122,13 @@ only if a specific new lead resurfaces via aggregator/LinkedIn.
   `c38bb622-6f8e-43a1-8ae7-32291da328a8` ("Senior Software Engineer, Substrate",
   Seattle WA hybrid, Terraform+Ansible+K8s/observability) has now qualified for
   2 consecutive runs. Re-check this ID each run.
+  **Update 2026-12-14: still confirmed LIVE (8th consecutive run) but its Lever
+  `createdAt` is 2024-02-27 (~3 years old)** — dropped this run as "aged out
+  (&gt;14 days), not dead" under the 14-day freshness filter. First time this
+  previously-unimpeachable recurring pick has failed a filter; the role itself
+  hasn't changed, only the freshness check now being run against the true
+  `createdAt`. Keep re-checking it's still live each run, but don't expect it
+  to re-qualify unless Palantir reposts it with a fresh date.
 - Leidos (Workday tenant `leidos`, site `External`, confirmed 2026-10-05) — large
   volume of DevOps/SRE/Linux-Administrator titles, but all tied to clearance-required
   onsite locations (Bethesda, Chantilly, Norfolk, Fort Meade, Annapolis Junction,
@@ -124,6 +157,13 @@ only if a specific new lead resurfaces via aggregator/LinkedIn.
   Secret clearance plus US citizenship at hire — tag `[CLEARANCE-ACTIVE]`
   `[US-CITIZEN]`. Re-check all 3 IDs each run going forward (R-00196252/
   R-00193640 can stop being re-checked — both superseded/dead).
+  **Update 2026-12-14: Leidos's Workday tenant was platform-wide rate-limited
+  (HTTP 429 / Cloudflare challenge) for a 2nd consecutive run** — all 6
+  recurring picks (`R-00197465`, `R-00197276`, `R-00197231`, `R-00197800`,
+  `R-00197235`, `R-00196293`) unvalidatable again. No longer a one-off
+  transient issue; treat the Workday platform-wide block as an ongoing
+  infrastructure problem until it clears, not a per-run flake. None of the
+  6 picks are confirmed dead.
 
 **Dropped 2026-10-05 per the "3+ consecutive runs with no qualifying source"
 convention**: Uplight, AutoGrid, GridX — 4th consecutive run with zero resolvable
@@ -138,6 +178,14 @@ on these three; rely on manual/LinkedIn spot-checks only if revisited.
   search specifically. **Chronosphere also has no standalone board** — folded into
   Palo Alto Networks post-acquisition; no PANW reqs tagged Chronosphere found yet.
 - **Censys (Greenhouse token `censys`) regressed from a top-pick-on-first-appearance source to fully dead as of 2026-12-07**: the recurring pick `8932085002` is confirmed 404, and the entire 20-req board now has ZERO Terraform/Ansible matches at all. No replacement found. Downgrade from "reliable formalized source" back to spot-check-only until a new qualifying role reappears.
+  **Update 2026-12-14 — Censys revived**: a fresh board sweep found 3 new
+  Terraform/Ansible matches (`8966012002` Director-tier, held back as
+  manager-track; `8982830002` "Senior Detection and Deception Engineer,
+  Applied AI, Intelligence", shipped — note Terraform is only named as "or
+  similar," a secondary rather than core requirement, weaker fit than
+  typical; `8982898002` FinOps role, fails filter 2). `first_published`
+  2026-12-11 for the shipped pick. Un-demote from spot-check-only, re-check
+  `8982830002` each run.
 - Infra / edge: Cloudflare, Fastly, GitLab, GitHub. **Fastly's long-standing TOP
   PICK req `8256238` ("Software Engineer, Platform Observability and
   Intelligence") is confirmed CLOSED as of 2026-11-23** (404, absent from the
@@ -156,7 +204,18 @@ on these three; rely on manual/LinkedIn spot-checks only if revisited.
   2026-11-23, previously Hybrid/Distributed-only) — upgrades it to
   filter-qualifying, though still held back as redundant with the shipped
   Cloudflare Storage Platform pick (`7629805`).
-- Linux vendors: Red Hat (Workday tenant `redhat.wd5.myworkdayjobs.com`, site `Jobs`
+  **Update 2026-12-14 — freshness recheck**: cross-checked GitLab `8623389002`,
+  Wiz `4711762006`, and Cloudflare `7629805` against Greenhouse's
+  `first_published` field (see methodology note at top of this file). All
+  three are confirmed LIVE and well-matched on stack/location but are
+  long-open reqs — `first_published` 2026-07-10 (157 days), 2026-09-24 (81
+  days), and 2026-03-04 (285 days) respectively — so all three are dropped
+  this run as **"aged out (&gt;14 days), not dead"** under the 14-day
+  freshness filter, not a liveness/quality regression. Re-check `updated_at`
+  won't help here since it refreshes on any edit; only a genuine repost
+  (new `first_published`) would make these re-qualify. Cloudflare's
+  `7629805` listing also includes **Seattle, US** among its hybrid office
+  options — tag `[SEATTLE]` if/when it requalifies. (Workday tenant `redhat.wd5.myworkdayjobs.com`, site `Jobs`
   — **correction 2026-11-16: formalized recurring pick `R-060309-1` is now
   confirmed CLOSED** (absent from both an ID-specific search and a broad
   terraform/ansible sweep, 6 results, none matching). **Update 2026-11-23**: a
@@ -173,8 +232,14 @@ on these three; rely on manual/LinkedIn spot-checks only if revisited.
   shippable on the merits regardless of the now-explicit active-clearance
   requirement.), Canonical (Greenhouse
   token `canonical` — confirmed reachable 2026-10-05, the 2026-09-28
-  "egress-blocked" note was session-specific, not a persistent block), SUSE
-- Security: CrowdStrike (**correction 2026-10-26: its long-tracked "Principal Engineer – Network (Remote)" req `R30292` explicitly requires "US Citizenship or Green Card holder status" in the JD body** — this had been shipped on prior runs' shortlists without an eligibility flag; tag `[US-CITIZEN]` and ship it — candidate is a US citizen, see Candidate profile. **Update 2026-11-23**: the per-job Workday detail endpoint returned a clean HTTP 200 this run, no 403 flake — treat as a normal reliable Workday source going forward), Wiz (apply via Greenhouse URLs — see note below), Sysdig (**correction 2026-11-16: the long-tracked "Director of Security Engineering" req is no longer even on the board** — 34 reqs now, down from 38, title absent entirely — stop tracking it),
+  "egress-blocked" note was session-specific, not a persistent block.
+  **NEW qualifying role, 2026-12-14**: `8476430` ("Senior Site Reliability
+  Engineer - Public Cloud", Remote AMER/EMEA, Terraform+Juju+Prometheus+
+  Grafana+OpenTelemetry+Datadog — the strongest single-JD stack match found
+  this run, `first_published` 2026-12-11, 3 days old), shipped as a top
+  pick. First-ever Canonical qualifying role after many zero-match runs —
+  re-check this ID next run before formalizing after a 2nd appearance.), SUSE
+- Security: CrowdStrike (**correction 2026-10-26: its long-tracked "Principal Engineer – Network (Remote)" req `R30292` explicitly requires "US Citizenship or Green Card holder status" in the JD body** — this had been shipped on prior runs' shortlists without an eligibility flag; tag `[US-CITIZEN]` and ship it — candidate is a US citizen, see Candidate profile. **Update 2026-11-23**: the per-job Workday detail endpoint returned a clean HTTP 200 this run, no 403 flake — treat as a normal reliable Workday source going forward. **Update 2026-12-14: unvalidatable again — see the platform-wide Workday 429 note under Seattle-area majors below, now a 2nd consecutive run, not confirmed dead**), Wiz (apply via Greenhouse URLs — see note below), Sysdig (**correction 2026-11-16: the long-tracked "Director of Security Engineering" req is no longer even on the board** — 34 reqs now, down from 38, title absent entirely — stop tracking it),
   Tenable, Palo Alto Networks (Cortex; Workday tenant/site confirmed 2026-10-05:
   `paloaltonetworks.wd5.myworkdayjobs.com`/`panwexternalcareers`). **Snyk's board
   moved off Greenhouse to Ashby** (confirmed 2026-10-12) — org slug `snyk`,
@@ -210,6 +275,17 @@ as a reliable recurring Seattle pick.
 ### Seattle-area major employers (onsite/hybrid OK per commute-range filter, added 2026-09-10)
 
 - **Okta** (Greenhouse, board token `okta`, no company-prefix needed — 385 reqs) — **NEW formalized source, 2026-10-19.** Large Bellevue, WA hybrid hub with at least 5 SRE/reliability reqs naming Terraform and/or Ansible plus Splunk/Datadog/Grafana/Prometheus observability explicitly — the strongest new-source find in several runs. **`okta.com` itself is egress-blocked (DNS ENOTFOUND)** — the Greenhouse redirect target 404s on direct domain fetch, same failure pattern as Stripe/Fastly; use the Greenhouse-hosted URL (`job-boards.greenhouse.io/okta/jobs/<id>`) as the apply link, verified via the Greenhouse JSON API (`boards-api.greenhouse.io/v1/boards/okta/jobs/<id>?content=true`). **Recurring reliable pick to recheck each run**: req `7617976` ("Senior Database Reliability Engineer", Terraform+Ansible+Datadog+Grafana). Also worth rechecking: `8268917` (Senior SRE - EPG), `7317857` (Senior Manager, SRE - Infrastructure Platform — manager-tier). Most Okta Seattle-area postings list Bellevue alongside Chicago/NYC/SF/DC as interchangeable hybrid options — confirm Bellevue is actually in the location list before shipping. **Correction 2026-10-26: req `8160050` ("Staff Site Reliability Engineer - Kubernetes") is now confirmed CLOSED** — absent from the current Greenhouse listing after 2 consecutive runs as a tracked recurring pick; drop it from the recurring-pick list. **Correction 2026-11-02: req `7658254` ("Staff Site Reliability Engineer - Splunk") had its JD changed/retitled to "Splunk Infrastructure Engineer" and no longer names Terraform/Ansible — drop it from the recurring-pick list.** **Correction 2026-11-02: the "possible new lead" `8064877` ("Staff Site Reliability Engineer (FedRAMP)") flagged on 2026-10-26 is confirmed to NOT exist** (clean 404 against Okta's current board) — it was a stale aggregator-indexed ID; do not re-add without a fresh live sighting. **Added 2026-11-09: a 2nd distinct Seattle-area recurring pick confirmed** — req `8268917` ("Senior Site Reliability Engineer - EPG", Bellevue WA/San Francisco CA, Terraform+Datadog/Splunk/Grafana) was independently found by two separate collection passes this run, a strong signal of fit. Both this req and `7617976` (DBRE) carry a US-Person/FedRAMP citizenship requirement — tag both `[US-CITIZEN]` going forward (previously only noted on one). **Added 2026-11-23: a 3rd distinct Seattle-area recurring pick found** — req `8385706` ("Staff Site Reliability Engineer", Bellevue WA, Go/Python/Terraform, Grafana/Splunk/PagerDuty, FedRAMP/CrowdStrike Falcon — same team as `8268917`) — held back this run as redundant with the shipped EPG pick, but worth tracking as a 3rd Okta recurring-watch candidate going forward.
+  **Update 2026-12-14**: two corrections. (1) `8268917` (EPG) has **lost its
+  Bellevue, WA location option** — now shows San Francisco, CA only; fails
+  filter 3 this run, drop from the Seattle recurring-pick list unless
+  Bellevue reappears. (2) `7617976` (DBRE) and `8385706` (Staff SRE) are both
+  still confirmed LIVE and well-matched, but by Greenhouse `first_published`
+  they are 223 days and 27 days old respectively — both dropped this run as
+  **"aged out (&gt;14 days), not dead"** per the freshness filter (see
+  methodology note at top of this file). Okta currently has zero qualifying
+  Seattle picks as a result of this freshness recheck, not a liveness
+  regression — re-check `first_published` each run rather than assuming
+  these two will ever re-qualify without a genuine repost.
 
 - **Zscaler** (Greenhouse, board token `zscaler`, 377 reqs) — **both long-tracked
   recurring picks are now dead, confirmed 2026-11-16**: req `5158936007`
@@ -225,6 +301,15 @@ as a reliable recurring Seattle pick.
   Clara-onsite only; remaining reqs international or onsite-only). **Zscaler has
   shipped zero for a 2nd consecutive run** — structural pattern, not a
   validation gap.
+  **Update 2026-12-14 — Zscaler breaks the streak**: fresh full-board sweep
+  (347 reqs) found 2 new qualifying roles: `5298629007` ("Staff DevOps
+  Engineer - Platform Engineering (AI Security)", Remote-USA, Terraform/
+  OpenTofu+CI/CD+GitOps+observability, `first_published` 2026-11-30, 14
+  days old) and `5292849007` ("Staff Software Engineer - Infrastructure &amp;
+  Cloud Platform", Bellevue WA/Santa Clara CA hybrid `[SEATTLE]`,
+  Terraform+Crossplane+Prometheus+Grafana+OpenTelemetry, `first_published`
+  2026-12-11, 3 days old). Both shipped. Un-demote from spot-check-only;
+  re-check both IDs each run going forward.
 
 - Amazon (AWS), Microsoft, F5 Networks, T-Mobile, Nordstrom Tech — high role volume but
   JDs at this scale often don't name specific IaC tools (internal tooling common).
@@ -236,7 +321,15 @@ as a reliable recurring Seattle pick.
   each run. A separate new Seattle-hybrid req, RP1038431 ("Security Engineer -
   Incident response"), has a strong SIEM/CrowdStrike-EDR angle but explicitly
   lacks any Terraform/Ansible mention — worth re-checking in case the JD adds
-  IaC language. Amazon and Microsoft's own
+  IaC language.
+  **Update 2026-12-14: F5's Workday tenant (and every other myworkdayjobs.com
+  tenant queried this run — CrowdStrike, Red Hat, Palo Alto Networks, SUSE,
+  Workiva, plus Leidos/Sunrun/Duke Energy on the energy side) was platform-wide
+  rate-limited (HTTP 429 / Cloudflare challenge) for a 2nd consecutive run.**
+  `RP1038966` is unvalidatable, NOT confirmed dead. This is now a 2-run
+  pattern, worth treating as an ongoing infrastructure problem rather than a
+  one-off flake going forward.
+  Amazon and Microsoft's own
   career domains (`amazon.jobs`, `jobs.careers.microsoft.com`) are **still
   egress-blocked as of 2026-10-05** — NOT newly reachable, contrary to hope after
   the 2026-09-28 block; keep retrying each run. T-Mobile still 403s / stale
@@ -255,6 +348,19 @@ as a reliable recurring Seattle pick.
   box does not appear to filter results server-side (identical results
   returned across different queries) — prefer a fuller page-by-page crawl
   (site reports ~1,385 total jobs / 139 pages) if thoroughness is needed.
+  **NEW qualifying roles, 2026-12-14 — first Nordstrom Tech roles ever to
+  clear filter 2 (SIEM/SOAR/observability) in this scan's history**, found
+  via the lighter keyword-search approach: "Security Platform Engineer II
+  (Hybrid - Seattle)" (`F5E1A756838D5FCBA34C1C5FF0B382B2`, Seattle WA, posted
+  2026-12-09, Terraform + observability/log-analytics platform) and "Senior
+  Security Engineer, Agentic AI &amp; Automation (Hybrid - Seattle, WA)"
+  (`1761BD1ECA3A5918F0B8EFCC996873C8`, Seattle WA, posted 2026-12-08, SIEM +
+  SOAR + detection-as-code + MITRE ATT&amp;CK, Terraform as a nice-to-have —
+  strongest SIEM/SOAR overlap found anywhere this run). Both shipped;
+  recommend formalizing Nordstrom Tech as a recurring Seattle source after a
+  2nd appearance — re-check both permalinks next run. The previously-tracked
+  borderline picks `R-898894` and `R-900376` remain non-qualifying (no named
+  SIEM/SOAR tool) and are now also aged out (&gt;14 days) besides.
   Workiva (Workday tenant
   `workiva.wd1.myworkdayjobs.com`, site slug `careers` confirmed correct) remains
   unresolvable — its jobs-search POST endpoint has returned 422 on every payload
@@ -262,6 +368,21 @@ as a reliable recurring Seattle pick.
   (R8280/R9272-3/R10266) could not be re-verified as a result.
 
 ### Newly formalized employers (2nd+ qualifying appearance, 2026-10-05)
+
+**Update 2026-12-14 — freshness recheck wiped out most recurring picks in this
+section**: cross-checked every recurring pick below against its true listing
+date (Greenhouse `first_published`, Ashby `publishedAt`, Lever `createdAt`
+— see methodology note at top of this file) rather than Greenhouse's
+`updated_at` approximation. All are confirmed LIVE and well-matched on
+stack/location but are long-open reqs, correctly dropped this run as "aged
+out (&gt;14 days), not dead," not a liveness regression: SmarterDx `5204868007`
+(27 days), Garner Health `6261236004` (28 days, despite `updated_at` showing
+only 7 days), Coalfire `e2620778-...` (87 days via Lever `createdAt`), TENEX.AI
+`fc7c5446-...` (154 days via Ashby `publishedAt`), DigiCert `8885889002` (52
+days, despite `updated_at` showing only 4 days), Corelight `8369707` (28
+days). None of these are shippable this run purely on freshness grounds —
+re-check each run for a genuine repost (a new `first_published`/`publishedAt`/
+`createdAt`, not just a JD edit).
 
 - **SmarterDx** — Greenhouse token `smarterdx`. Strong SIEM/detection-engineering
   fit (runs Panther SIEM, AWS GuardDuty/Wiz investigation) — qualifying role found
@@ -347,6 +468,22 @@ as a reliable recurring Seattle pick.
   held back). Per-job Ashby detail endpoint likely 401s/empty-SPA like other
   Ashby orgs — use the list endpoint's `descriptionPlain` field for validation,
   same pattern as Crusoe/Paxos/TENEX.AI/Iterable.
+  **Update 2026-12-14**: freshness recheck via Ashby `publishedAt` — the 2
+  previously-shipped top picks `64a3a2aa-...` and `079c71cc-...` are both
+  aged out (81/80 days respectively, despite still being live and
+  well-matched), as is `ec9a5ca0-...` (52 days). Only `2ee80b22-...` ("Cloud
+  Security Engineer") is fresh (`publishedAt` 2026-12-03, 11 days old) —
+  shipped this run as Horizon3.ai's sole qualifying pick. Re-check all 4 IDs
+  each run; don't assume the other 3 will requalify without a genuine
+  repost.
+
+- **Bitwarden** — Greenhouse token `bitwarden`, 34 reqs. **NEW resolvable
+  source, 2026-12-14**, found via a fresh discovery sweep. Password-
+  management/security company. Strong near-miss: `7866857003` ("Senior SRE -
+  FedRAMP", Terraform+Kubernetes+FedRAMP+observability, `[US-CITIZEN]`
+  required) — but `first_published` 2026-08-25, 111 days old, aged out this
+  run. Worth adding to active rotation as a watch-only lead; re-check for a
+  repost each run rather than re-deriving the token from scratch.
 
 ### Demoted to spot-check-only 2026-10-26 (5th consecutive non-qualifying run)
 
@@ -384,6 +521,23 @@ as a reliable recurring Seattle pick.
   Blackpoint's own ATS) — the real Greenhouse/Lever/Ashby/Workday token could
   not be found this run. Worth a dedicated from-scratch ATS lookup next run —
   plausible strong fit if resolved.
+  **Dropped 2026-12-14 — 4th consecutive unresolvable run**, past the
+  3-strikes convention. Only `jobs.accel.com` VC-portfolio mirrors found
+  again, no real ATS token. Drop from active discovery-sweep rotation;
+  revisit only on a specific fresh lead (e.g. a direct careers-page link).
+- **Cribl** — Greenhouse board regressed to a board-level 404 as of
+  2026-12-14 (was 72 reqs as recently as 2026-11-30, with 1 non-qualifying
+  role seen then). Token/board likely gone or migrated to a different ATS —
+  needs fresh token discovery if revisited rather than treating as "0
+  qualifying."
+- **SpyCloud** (Greenhouse token `spycloud`) and **deepwatch** (Greenhouse
+  token `deepwatchinc`) — two new resolvable tokens found via the 2026-12-14
+  discovery sweep (both MDR/SIEM-adjacent vendors, surfaced by stale
+  aggregator snippets). SpyCloud: 9 reqs, sales/marketing only. deepwatch: 8
+  reqs, SOC-analyst/sales/Java only. Neither has a qualifying DevOps/SRE/
+  Platform-Engineer-titled role — recorded here so future discovery sweeps
+  don't re-spend time re-deriving these tokens, but not added to active
+  rotation.
 - **Netlify, Stacklok, Bugcrowd** — all re-investigated fresh 2026-11-23 and
   confirmed to have zero live SRE/DevOps-titled roles at all (not just egress or
   stale-link issues): Netlify (6 total reqs), Stacklok (2 total reqs), Bugcrowd
@@ -422,6 +576,24 @@ For WebSearch / Google:
 - Re-review this file quarterly — employers shut down hiring or change ATS hosts.
 - If a company appears 3+ runs in a row with no qualifying role, drop it.
 - Add new finds under the right section; keep alphabetical inside each group.
+
+### From 2026-12-14 run
+
+- **MAJOR METHODOLOGY FIX**: discovered Greenhouse's `updated_at` field (the locked filter's documented approximation) diverges sharply from the true listing date, `first_published`. Cross-checked 10+ Greenhouse hits directly this run and found 5 long-tracked "reliable recurring" picks (GitLab `8623389002`, Wiz `4711762006`, Cloudflare `7629805`, Okta `7617976`/`8385706`) plus several newly-formalized-source picks (Garner Health, DigiCert, SmarterDx, Corelight) were all long-open reqs merely edited recently, not freshly posted — correctly dropped as "aged out (>14 days), not dead." Same pattern independently confirmed via Lever `createdAt` (Palantir, Coalfire) and Ashby `publishedAt` (TENEX.AI, Iterable, 3 of 4 Horizon3.ai roles). **This is the primary driver of the shortlist shrinking from 16 last run to 8 this run — a filter-accuracy improvement, not a market or source-quality regression.** See the methodology note at the top of this file; `first_published` should be preferred over `updated_at` for all Greenhouse sources going forward.
+- **2 brand-new qualifying sources**: **Canonical** (Greenhouse `canonical`, first-ever qualifying role `8476430` after many zero-match runs, see Linux vendors note above) and **Nordstrom Tech** (2 roles, first-ever to clear the SIEM/SOAR filter in this scan's history, see Seattle-area note above).
+- **Zscaler and Censys both broke multi-run zero-qualifying streaks** this run (2 new Zscaler roles, 1 new Censys role — see corrected entries above).
+- **Crusoe Energy's long-tracked top pick confirmed DEAD** (`ab5a5395-...`, absent from the board entirely) — downgrade from top-pick source to spot-check-only.
+- **Palantir's 8-consecutive-run-reliable Seattle pick aged out** under the new freshness filter (Lever `createdAt` 2024-02-27, ~3 years old) — still live, not dead, but the first time this pick has failed a filter. A reminder that long-open "evergreen" listings will structurally struggle to clear filter 4 going forward unless genuinely reposted.
+- **Workday platform-wide rate-limiting (HTTP 429) persisted for a 2nd consecutive run** across every `myworkdayjobs.com` tenant queried (Leidos, CrowdStrike, F5, Red Hat, Palo Alto Networks, SUSE, Workiva, Sunrun, Duke Energy) — no longer a one-off; treat as an ongoing infrastructure problem. None of the gated recurring picks are confirmed dead.
+- **Okta's EPG pick `8268917` lost its Bellevue, WA location** (now SF-only) — fails filter 3 in addition to being aged out.
+- **New resolvable source found**: Bitwarden (Greenhouse `bitwarden`) — strong near-miss, aged out this run, worth tracking for a repost.
+- **Cribl regressed to a board-level 404** (was 72 reqs last run) — needs fresh token discovery if revisited.
+- **Blackpoint Cyber formally dropped** per the 3-strikes convention (4th consecutive unresolvable run).
+- **New resolved-but-non-qualifying tokens**: SpyCloud, deepwatch (both MDR/SIEM-adjacent, 0 qualifying).
+- **Octopus/Kraken's overdue full scan done** (170 postings, 7th consecutive structural zero) — recommend moving to quarterly cadence.
+- **0 `[ENERGY]`-tagged and 0 `[US-CITIZEN]`/`[CLEARANCE]`-tagged roles shipped this run** — a first for both, driven by the Palantir/Crusoe drops and the 2nd-consecutive Workday block (which gates most of the citizenship/clearance-tagged recurring picks).
+- **Tesla Energy**: 403 for a 13th+ consecutive run. **LinkedIn**: 0 direct `linkedin.com/jobs` URLs, 12th+ consecutive structural indexing gap. **Amazon/Microsoft/T-Mobile/GitHub**: egress-blocked, unchanged. **Pondurance**: `applytojob.com` now fails DNS resolution entirely (was 403/connect-rejected before) — still unvalidatable.
+- Reviewed 2026-12-07 → 2026-12-14.
 
 ### From 2026-12-07 run
 
