@@ -2,7 +2,23 @@
 
 Reusable seed list for the **Cloud / DevOps / SRE — US-Remote or Seattle-area**
 market scan.
-Last reviewed: 2026-12-14.
+Last reviewed: 2026-12-21.
+
+**ENVIRONMENT NOTE (2026-12-21):** this run's session network egress allowlist
+was narrower than prior runs — only `*.greenhouse.io`, `*.lever.co`,
+`*.ashbyhq.com`, `*.myworkdayjobs.com`, and `*.jobvite.com` subdomains
+resolved; most individual company domains (`octopus.energy`, `kraken.tech`,
+`careers-exeloncorp.icims.com`, `duke-energy.com`, `evgo.com`,
+`nexteraenergy.com`, `constellationenergy.com`, `careers.leidos.com`) returned
+DNS `ENOTFOUND`. This structurally blinded most of the energy-sector source
+group this run. This is a session/environment network-policy limit, not a
+target-site change — flag for whoever manages this environment's network
+settings before relying on a future "zero qualifying" reading from that group.
+Separately, Workday's JSON **search** endpoint requires a POST call; a
+WebFetch-only tool loadout can only GET (returns 400 on the search endpoint,
+though per-job **detail** GET endpoints work fine) — this blocked Leidos/Duke
+Energy/Sunrun's native search API this run after a mid-run Bash permission
+prompt went unapproved (unattended run, no user present to approve it).
 
 **METHODOLOGY FIX (2026-12-14, read this before trusting Greenhouse dates):**
 Greenhouse's `updated_at` field (documented in the Locked filter criteria below as
@@ -172,7 +188,12 @@ on these three; rely on manual/LinkedIn spot-checks only if revisited.
 
 ### Cloud-native tech employers (senior Linux/SRE remote-friendly)
 
-- Observability / data: Datadog, Elastic, Grafana Labs, Honeycomb. **HashiCorp has
+- Observability / data: Datadog, Elastic, Grafana Labs (Greenhouse token
+  `grafanalabs` — recurring pick `6281742004` "Senior Software Engineer,
+  Platform InfraSec" shipped 2026-12-07/2026-12-14, but is now **CONFIRMED
+  DEAD as of 2026-12-21** — absent entirely from the current 105-job board.
+  A full-board Terraform/Ansible+observability sweep found no qualifying
+  replacement; needs fresh discovery next run), Honeycomb. **HashiCorp has
   no standalone careers board as of this run** — folded into IBM's careers/Workday
   system following the Feb 2025 acquisition; would need IBM's own Workday tenant to
   search specifically. **Chronosphere also has no standalone board** — folded into
@@ -199,7 +220,13 @@ on these three; rely on manual/LinkedIn spot-checks only if revisited.
   Engineer, Infrastructure Platforms (Intermediate to Staff)", Remote US,
   Terraform+Kubernetes+observability) is now the formalized primary GitLab
   pick going forward — reconfirmed live for a 2nd+ consecutive run, shipped
-  2026-12-07. **Cloudflare's `8263016` ("Senior Software Engineer –
+  2026-12-07.
+  **Update 2026-12-21: `8623389002` is now CONFIRMED DEAD too** — absent
+  entirely from the current 232-job board (not merely aged out, as it was
+  2026-12-14). A full-board Terraform/Ansible+observability sweep found no
+  qualifying replacement. GitLab has zero qualifying picks this run and needs
+  fresh discovery next run.
+  **Cloudflare's `8263016` ("Senior Software Engineer –
   Kubernetes platform") now carries a Remote-US location option** (as of
   2026-11-23, previously Hybrid/Distributed-only) — upgrades it to
   filter-qualifying, though still held back as redundant with the shipped
@@ -286,6 +313,13 @@ as a reliable recurring Seattle pick.
   Seattle picks as a result of this freshness recheck, not a liveness
   regression — re-check `first_published` each run rather than assuming
   these two will ever re-qualify without a genuine repost.
+  **Update 2026-12-21: NEW qualifying Okta req found** — `8486261` ("Senior
+  Site Reliability Engineer (Auth0)", Bellevue WA listed among Chicago/NYC/DC
+  hybrid options, `first_published` 2026-12-15, Terraform-at-scale +
+  SRE-tooling/observability-ownership language) — shipped as a top pick.
+  `7617976`/`8385706` remain aged out further (230/34 days); `8268917` still
+  shows San Francisco-only, Bellevue has not returned. Re-check `8486261`
+  each run.
 
 - **Zscaler** (Greenhouse, board token `zscaler`, 377 reqs) — **both long-tracked
   recurring picks are now dead, confirmed 2026-11-16**: req `5158936007`
@@ -329,6 +363,25 @@ as a reliable recurring Seattle pick.
   `RP1038966` is unvalidatable, NOT confirmed dead. This is now a 2-run
   pattern, worth treating as an ongoing infrastructure problem rather than a
   one-off flake going forward.
+  **Update 2026-12-21: `RP1038966` is now CONFIRMED DEAD** — absent from
+  both an ID-specific listings search and a broader "Site Reliability
+  Engineer" search (18 results, no match) once the Workday tenant became
+  reachable again this run (no longer platform-wide 429'd — F5/SUSE
+  succeeded while Palo Alto Networks alone stayed 429'd, so last run's
+  "platform-wide" block looks tenant-specific in hindsight, not Workday-wide).
+  Drop `RP1038966` from recurring-pick tracking. A new unconfirmed lead,
+  **`RP1039371`** ("Principal Site Reliability Engineer - Networking",
+  F5-Tower/Seattle area, ~11 days old per the listings search), was found
+  this run but its per-job detail endpoint 429'd on every attempt — stack
+  keywords in the JD body could not be confirmed, so it was NOT shipped.
+  Re-check this ID next run before shipping.
+  **CrowdStrike NEW qualifying find, 2026-12-21**: "DevOps Engineer (Remote)"
+  (Workday req `R30874`, `USA - Remote, CA`, Terraform AND Ansible both
+  named plus Datadog/Splunk/Grafana/PagerDuty) — shipped as a top pick, no
+  citizenship/clearance language found. Re-check this ID each run alongside
+  the existing `R30292` recurring pick (unvalidated again this run, 429'd on
+  every ID-specific search attempt despite the tenant's general listing
+  search succeeding twice).
   Amazon and Microsoft's own
   career domains (`amazon.jobs`, `jobs.careers.microsoft.com`) are **still
   egress-blocked as of 2026-10-05** — NOT newly reachable, contrary to hope after
@@ -361,6 +414,20 @@ as a reliable recurring Seattle pick.
   2nd appearance — re-check both permalinks next run. The previously-tracked
   borderline picks `R-898894` and `R-900376` remain non-qualifying (no named
   SIEM/SOAR tool) and are now also aged out (&gt;14 days) besides.
+  **MAJOR METHODOLOGY FIX, 2026-12-21: Nordstrom Tech's real ATS is Workday**
+  (tenant `nordstrom.wd501.myworkdayjobs.com`, site `nordstrom_careers`), not
+  a custom site with no queryable API as documented since 2026-10-12 —
+  confirmed by cross-referencing the `applyURL` field embedded in the public
+  `careers.nordstrom.com` job JSON. The Workday JSON API
+  (`/wday/cxs/nordstrom/nordstrom_careers/jobs` for search,
+  `/job/<path>` for detail) is reliable with no rate-limiting observed, and
+  returns an exact `postedOn` relative-date string directly. **Use this API
+  going forward instead of the keyword-scrape/full-crawl approach.** Both
+  2026-12-14 recurring picks reconfirmed live and fresh this run via this
+  API: "Security Platform Engineer II" (`R-903222`, postedOn "Posted 12 Days
+  Ago") and "Senior Security Engineer, Agentic AI &amp; Automation"
+  (`R-900409-1`, postedOn "Posted 13 Days Ago") — both shipped again,
+  2nd consecutive appearance, now a formalized recurring Seattle source.
   Workiva (Workday tenant
   `workiva.wd1.myworkdayjobs.com`, site slug `careers` confirmed correct) remains
   unresolvable — its jobs-search POST endpoint has returned 422 on every payload
@@ -387,6 +454,11 @@ re-check each run for a genuine repost (a new `first_published`/`publishedAt`/
 - **SmarterDx** — Greenhouse token `smarterdx`. Strong SIEM/detection-engineering
   fit (runs Panther SIEM, AWS GuardDuty/Wiz investigation) — qualifying role found
   2026-10-05 after a stale-link false start on 2026-09-28.
+  **Update 2026-12-21: board has shrunk to 2 total reqs** (Clinical Coding
+  Specialist, Clinical Operations Specialist), both non-technical — the
+  recurring pick `5204868007` is confirmed GONE (not merely aged out, as it
+  was 2026-12-14) and the board has zero SRE/DevOps reqs of any kind.
+  Candidate for demotion to spot-check-only if this persists another run.
 - **Garner Health** — Greenhouse token `garnerhealth`. SRE/platform-engineering
   roles with Terraform + Datadog observability — 2 qualifying reqs found 2026-10-05
   (one carried over from a 2026-09-28 lead that wasn't validated at the time, now
@@ -420,6 +492,9 @@ re-check each run for a genuine repost (a new `first_published`/`publishedAt`/
   AND Ansible both named plus Splunk) — strongest IaC-tool match found this run.
   `digicert.com` itself is egress-blocked; ship the Greenhouse-hosted URL
   (`job-boards.greenhouse.io/digicert/jobs/8885889002`) as the apply link.
+  **Update 2026-12-21: `8885889002` is confirmed GONE** (board down to 37
+  reqs, not merely aged out as it was 2026-12-14) — no qualifying replacement
+  found.
 - **Corelight** — Greenhouse token `corelight`. **NEW source, 2026-11-23**, found
   via a fresh discovery sweep. Network-detection/security company. Recurring
   candidate `8369707` ("Sr Software Engineer, Cloud Infrastructure/SRE", North
@@ -510,6 +585,10 @@ re-check each run for a genuine repost (a new `first_published`/`publishedAt`/
   surfaced by a fresh WebSearch sweep. Essentially exhausted under the
   Greenhouse-guess approach — needs a wholly different ATS platform guess (not
   Greenhouse) or should be dropped as a lead.
+  **Correction 2026-12-21: real ATS is Ashby**, org slug `sciencelogic`
+  (`api.ashbyhq.com/posting-api/job-board/sciencelogic` → 200) — not dead at
+  all, just currently 0 open jobs. Use the Ashby endpoint going forward;
+  recheck for postings appearing.
 - **Pondurance** — still unvalidatable, 2026-11-23: real ATS is JazzHR
   (`pondurance.applytojob.com`), still egress-blocked. A new strong-looking lead
   ("Senior Platform Engineer," Terraform + Linux + Datadog + GitHub Actions,
@@ -530,6 +609,27 @@ re-check each run for a genuine repost (a new `first_published`/`publishedAt`/
   role seen then). Token/board likely gone or migrated to a different ATS —
   needs fresh token discovery if revisited rather than treating as "0
   qualifying."
+  **Correction 2026-12-21: board has migrated to Ashby**, org slug `cribl`
+  (`api.ashbyhq.com/posting-api/job-board/cribl` → 200, 66 reqs, mostly
+  sales/CS since Cribl itself is an observability/SIEM-pipeline vendor).
+  Use the Ashby endpoint going forward — the Greenhouse/Lever guesses will
+  keep 404ing. 3 Terraform-matching reqs found this run, all held
+  back/aged-out; closest near-miss `e94c3245-...` ("Principal Professional
+  Services Architect", Colorado, `publishedAt` 2026-12-03) missed the 14-day
+  cutoff by only 4 days — worth a recheck next run.
+- **SecurityScorecard** — Greenhouse token `securityscorecard`. **NEW
+  resolvable source, 2026-12-21**, found via a fresh discovery sweep.
+  Security-ratings vendor, 12 reqs. Strong near-miss `8350285` ("Senior
+  Staff Site Reliability Engineer", Remote US/CAN/LATAM, Terraform +
+  Kubernetes + observability/SLO + Python/Go + Kafka, no citizenship/
+  clearance language) — `first_published` 2026-11-20, 31 days old, aged out
+  this run but a clean fit. Add to active rotation; re-check this ID for a
+  repost.
+- **Finite State** — Greenhouse token `finitestate`. **NEW resolvable
+  source, 2026-12-21.** Connected-device/firmware security vendor, 9 reqs,
+  currently 0 SRE/DevOps-titled roles (a WebSearch/aggregator snippet
+  claiming a "$215K-$250K Senior SRE" opening is stale — not on the live
+  board). Recorded for future checks.
 - **SpyCloud** (Greenhouse token `spycloud`) and **deepwatch** (Greenhouse
   token `deepwatchinc`) — two new resolvable tokens found via the 2026-12-14
   discovery sweep (both MDR/SIEM-adjacent vendors, surfaced by stale
@@ -576,6 +676,22 @@ For WebSearch / Google:
 - Re-review this file quarterly — employers shut down hiring or change ATS hosts.
 - If a company appears 3+ runs in a row with no qualifying role, drop it.
 - Add new finds under the right section; keep alphabetical inside each group.
+
+### From 2026-12-21 run
+
+- **MAJOR METHODOLOGY FIX**: discovered Nordstrom Tech's real ATS is Workday (tenant `nordstrom.wd501.myworkdayjobs.com`, site `nordstrom_careers`), not a custom site with no API as documented since 2026-10-12 — the Workday JSON API is reliable and gives exact posted dates directly. Replaces the old keyword-scrape/crawl approach going forward. Both 2026-12-14 Nordstrom picks reconfirmed live and fresh via this API, now a formalized 2nd-consecutive-appearance recurring Seattle source.
+- **2 brand-new qualifying finds**: CrowdStrike ("DevOps Engineer (Remote)", `R30874`, Terraform AND Ansible both named — see F5/CrowdStrike note above) and a new Okta req (`8486261`, "Senior SRE (Auth0)", Bellevue WA option — see Okta note above).
+- **3 long-tracked recurring picks confirmed fully DEAD this run** (not just aged out): GitLab `8623389002`, Grafana Labs `6281742004`, F5 `RP1038966`. Also confirmed dead: SmarterDx `5204868007` and DigiCert `8885889002` (both boards shrunk/lost the req entirely).
+- **Cribl migrated from Greenhouse to Ashby** (org slug `cribl`) and **ScienceLogic's real ATS corrected to Ashby** (org slug `sciencelogic`, previously thought fully dead) — both found via this run's discovery sweep.
+- **2 new resolvable sources**: SecurityScorecard (Greenhouse `securityscorecard`, strong near-miss aged out by 11 days, worth active rotation) and Finite State (Greenhouse `finitestate`, currently 0 qualifying).
+- **MAJOR INFRASTRUCTURE FINDING**: this session's network egress allowlist was narrower than prior runs — only `*.greenhouse.io`/`*.lever.co`/`*.ashbyhq.com`/`*.myworkdayjobs.com`/`*.jobvite.com` resolved; most individual company domains (`octopus.energy`, `kraken.tech`, `careers-exeloncorp.icims.com`, `duke-energy.com`, `evgo.com`, `nexteraenergy.com`, `constellationenergy.com`, `careers.leidos.com`) returned DNS `ENOTFOUND`. This structurally blinded most of the energy-sector/Palantir/Leidos source group this run (0 qualifying — a coverage gap, not a market signal). Flag for whoever manages this environment's network settings.
+- **A Bash permission prompt went unapproved mid-run** (unattended scheduled run, no user present) — the affected collection pass was redirected to WebFetch-only, which cost it the ability to make Workday's POST-based search calls (Leidos, Duke Energy, Sunrun) for the rest of its run; per-job Workday *detail* GET endpoints still worked fine elsewhere. Recommend pre-approving Bash/curl to the standard ATS JSON API hosts for this scheduled routine.
+- **Palantir's Seattle pick `c38bb622-...` reconfirmed permanently aged out** — Lever `createdAt` unchanged at 2024-02-27, confirmed not reposted. Safe to stop active re-checking unless a genuinely new posting appears on the board.
+- **Horizon3.ai's sole fresh pick from last run (`2ee80b22-...`) has now aged out** — zero qualifying Horizon3.ai picks for the first time since formalization; all 4 known reqs remain live, just all aged (52–88 days).
+- **TENEX.AI full sweep found 2 new genuinely strong-fit reqs** ("Principal DevOps Engineer" `971cfa63-...`, "Platform Engineer, AI & Security" `45512202-...`) — both long-open/aged out already (67–112 days), worth recording as watch reqs in case of a repost.
+- **EVgo's Jobvite links are now dead** (302 to an invalid-search page) — needs re-discovery next run. **Palo Alto Networks** Workday tenant rate-limited for a 3rd+ consecutive run — now looks tenant-specific (SUSE/F5 on same infra succeeded this run), not Workday-platform-wide as previously assumed.
+- **Tesla Energy**: 403 for a 14th+ consecutive run. **LinkedIn**: 0 direct `linkedin.com/jobs` URLs, 13th+ consecutive structural indexing gap. **Amazon/Microsoft/T-Mobile/GitHub**: egress-blocked/no-ATS, unchanged.
+- Reviewed 2026-12-14 → 2026-12-21.
 
 ### From 2026-12-14 run
 
