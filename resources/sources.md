@@ -146,7 +146,8 @@ Nice-to-have (boosts a match, not required):
   (`honeycomb`), **SUSE** (Workday `suse.wd3.myworkdayjobs.com`/
   `Jobsatsuse`), **Tenable** (`tenableinc`), **Reddit** (`reddit`),
   **DuckDuckGo** (Ashby `duck-duck-go`), **Shopify**, **GitHub**,
-  **Amazon**, **Microsoft**, **T-Mobile** — all consistently 0 qualifying
+  **Amazon** (incl. AWS — same `amazon.jobs` career portal, no separate AWS
+  board), **Microsoft**, **T-Mobile** — all consistently 0 qualifying
   across many runs (wrong-geography, pre-sales false-positives, no public
   ATS, or egress-blocked). Shopify/GitHub/Amazon/Microsoft/T-Mobile have no
   discoverable public ATS at all.
@@ -251,6 +252,25 @@ Nice-to-have (boosts a match, not required):
   `careers` (slug confirmed correct). The jobs-search POST endpoint has
   returned 422 on every payload shape tried across many consecutive runs —
   effectively unresolvable via automation at present.
+- **Blue Origin** — Kent, WA HQ `[SEATTLE]`-eligible. ATS platform not yet
+  resolved — needs discovery next run (try `blueorigin.com/careers` and
+  guess Greenhouse/Lever/Ashby/Workday tokens). Not yet queried.
+
+### Major enterprise / aerospace employers (not yet queried)
+
+- **SpaceX** — Hawthorne, CA HQ; historically offers little to no remote
+  work, so roles will likely need to clear filter 3 on Seattle-area
+  onsite/hybrid grounds only (unlikely fit) rather than remote eligibility.
+  ATS platform unresolved — needs discovery.
+- **AT&T** — large telecom; ATS platform unresolved — needs discovery (try
+  Workday guesses first, a common ATS at this scale).
+- **Cisco** — ATS platform unresolved — needs discovery. Note: Splunk's
+  careers site now redirects into Cisco's own careers domain
+  (`careers.cisco.com`) post-acquisition, which was egress-blocked in at
+  least one prior run — worth checking if that block has lifted.
+- **SAP** — large enterprise software vendor; ATS platform unresolved —
+  needs discovery (SAP historically uses SuccessFactors, its own product,
+  for its careers site, which may not expose a standard public JSON API).
 
 ### Newly formalized / smaller security & SRE employers
 
