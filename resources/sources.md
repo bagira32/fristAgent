@@ -5,7 +5,7 @@ market scan. This file tracks *current* source status only — each weekly run
 overwrites a source's entry with the latest known truth rather than appending
 a new note. Per-run history lives in `logs/*.json`, not here.
 
-Last reviewed: 2026-12-21.
+Last reviewed: 2026-12-28.
 
 ## Known environment constraints (current)
 
@@ -36,6 +36,9 @@ Last reviewed: 2026-12-21.
   (Himalayas, Built In, Glassdoor, Jobright.ai, Talentify, RemoteRocketShip,
   jobs.accel.com, etc.) — they go stale silently. Always resolve to the
   employer's own ATS.
+
+- **Workday 429s clear slowly**: query tenants one at a time and retry after
+  several minutes; Leidos and Blue Origin came back late in the 2026-12-28 run.
 
 ## Candidate profile (anchors the filter)
 
@@ -252,19 +255,19 @@ Nice-to-have (boosts a match, not required):
   `careers` (slug confirmed correct). The jobs-search POST endpoint has
   returned 422 on every payload shape tried across many consecutive runs —
   effectively unresolvable via automation at present.
-- **Blue Origin** — Kent, WA HQ `[SEATTLE]`-eligible. ATS platform not yet
-  resolved — needs discovery next run (try `blueorigin.com/careers` and
-  guess Greenhouse/Lever/Ashby/Workday tokens). Not yet queried.
+- **Blue Origin** — Workday tenant `blueorigin.wd5.myworkdayjobs.com`, site
+  `BlueOrigin`. Greater Seattle Area reqs `[SEATTLE]`; export-control roles
+  need US citizen/Green Card. Partial sweep so far, 0 qualifying.
 
 ### Major enterprise / aerospace employers (not yet queried)
 
-- **SpaceX** — Hawthorne, CA HQ; historically offers little to no remote
+- **SpaceX** — Greenhouse token `spacex` (very large board). Hawthorne, CA HQ; historically offers little to no remote
   work, so roles will likely need to clear filter 3 on Seattle-area
   onsite/hybrid grounds only (unlikely fit) rather than remote eligibility.
-  ATS platform unresolved — needs discovery.
-- **AT&T** — large telecom; ATS platform unresolved — needs discovery (try
-  Workday guesses first, a common ATS at this scale).
-- **Cisco** — ATS platform unresolved — needs discovery. Note: Splunk's
+  0 qualifying.
+- **AT&T** — large telecom; Workday (see Cisco entry). 0 qualifying so far.
+- **Cisco** — Workday tenant `cisco.wd5.myworkdayjobs.com`, site
+  `Cisco_Careers` (resolved 2026-12-28); AT&T is `att.wd1`, site `ATTGeneral`. Note: Splunk's
   careers site now redirects into Cisco's own careers domain
   (`careers.cisco.com`) post-acquisition, which was egress-blocked in at
   least one prior run — worth checking if that block has lifted.
@@ -338,6 +341,13 @@ Nice-to-have (boosts a match, not required):
   0 open jobs), Synack (Greenhouse, 0 SRE/DevOps titles), Netlify, Stacklok,
   Bugcrowd (all confirmed zero SRE/DevOps-titled roles, not stale links).
 
+- **Tailscale** (Greenhouse `tailscale`) — new 2026-12-28; fully remote US,
+  several Terraform + observability roles.
+- **OpenAI** (Ashby `openai`) — new 2026-12-28; large board with Seattle
+  infra/reliability roles that name Terraform.
+- **Jobgether** (Lever `jobgether`) — intermediary for unnamed employers;
+  treat as an aggregator, never ship.
+
 ### Dropped sources (3-strikes convention)
 
 - **BlackCloak** — Lever slug `BlackCloak` (case-sensitive). 8+ consecutive
@@ -380,4 +390,4 @@ For WebSearch / Google:
   (move it to "Dropped sources").
 - Add new finds under the right section; keep this file as *current state
   only* — put dated run narrative in `logs/*.json`, not here.
-- Reviewed through 2026-12-21.
+- Reviewed through 2026-12-28.

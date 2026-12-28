@@ -1,0 +1,979 @@
+{
+  "run_id": "job-market-scan-2026-12-28",
+  "workflow": "job-market-scan",
+  "date": "2026-12-28",
+  "trigger": "scheduled weekly run",
+  "report": "output/job-market-scan-2026-12-28.md",
+  "results": {
+    "raw_hits_collected": 16761,
+    "passed_all_filters_and_validation": 10,
+    "final_shortlist": 10,
+    "note": "Sum of board sizes returned by Greenhouse/Ashby/Lever APIs (includes Jobgether); Workday excluded."
+  },
+  "token_usage": {
+    "note": "No subagents used. Main-thread usage is not measurable; tool-call counts below are approximate proxies.",
+    "subagents": [],
+    "subagent_total_tokens": 0,
+    "subagent_total_tool_uses": 0,
+    "main_thread_tool_calls_estimate": {
+      "web_fetch": 6,
+      "web_search": 3,
+      "bash_calls": 25
+    }
+  },
+  "timing": {
+    "step2_collection_minutes_approx": 50,
+    "step3_3_5_filter_and_validation_minutes_approx": 8,
+    "step5_report_writing_minutes_approx": 3,
+    "note": "Approximate; collection was dominated by waiting out Workday 429s."
+  },
+  "source_coverage": {
+    "cloud_native_tech": {
+      "queried": [
+        "1password",
+        "abnormalsecurity",
+        "affirm",
+        "airbnb",
+        "akuity",
+        "anduril",
+        "arcticwolf",
+        "att",
+        "axonius",
+        "bitwarden",
+        "blueorigin",
+        "canonical",
+        "censys",
+        "certifid",
+        "chainguard",
+        "cisco",
+        "cloudflare",
+        "coalfire",
+        "cockroachlabs",
+        "coinbase",
+        "corelight",
+        "cribl",
+        "crowdstrike",
+        "databricks",
+        "datadog",
+        "deepwatchinc",
+        "digicert",
+        "digitalocean98",
+        "discord",
+        "drata",
+        "dropbox",
+        "duck-duck-go",
+        "elastic",
+        "expel",
+        "fastly",
+        "ffive",
+        "filevine",
+        "finitestate",
+        "garnerhealth",
+        "gitlab",
+        "grafanalabs",
+        "highspot",
+        "honeycomb",
+        "horizon3ai",
+        "huntress",
+        "hyperproof",
+        "instacart",
+        "iterable",
+        "jobgether",
+        "lyft",
+        "mongodb",
+        "moxfive",
+        "netflix",
+        "netskope",
+        "nordstrom",
+        "notion",
+        "obsidian",
+        "obsidiansecurity",
+        "okta",
+        "openai",
+        "outreach",
+        "paloaltonetworks",
+        "panther",
+        "paxos",
+        "pinterest",
+        "plextrac",
+        "ramp",
+        "recordedfuture",
+        "redcanary",
+        "reddit",
+        "redhat",
+        "remitly",
+        "robinhood",
+        "rover",
+        "rubrik",
+        "samsara",
+        "sciencelogic",
+        "securityscorecard",
+        "semgrep",
+        "sentinellabs",
+        "sentry",
+        "smarterdx",
+        "smartsheet",
+        "snowflake",
+        "snyk",
+        "spacex",
+        "spycloud",
+        "stripe",
+        "sumologic",
+        "tailscale",
+        "temporal",
+        "temporaltechnologies",
+        "tenableinc",
+        "tenex",
+        "transcendinc",
+        "twosixtechnologies",
+        "vanta",
+        "wizinc",
+        "zscaler"
+      ],
+      "yielded_raw_hits": [
+        "cloudflare",
+        "nordstrom",
+        "okta",
+        "openai",
+        "tailscale"
+      ]
+    },
+    "energy_sector": {
+      "queried": [
+        "Crusoe",
+        "chargepoint",
+        "davidenergy",
+        "dukeenergy",
+        "leidos",
+        "palantir",
+        "sunnova",
+        "sunrun"
+      ],
+      "yielded_raw_hits": [
+        "leidos"
+      ]
+    }
+  },
+  "sites_visited": [
+    {
+      "url": "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs/8494821",
+      "status": "200",
+      "outcome": "pass"
+    },
+    {
+      "url": "https://nordstrom.wd501.myworkdayjobs.com/wday/cxs/nordstrom/nordstrom_careers/job/Seattle-WA/Senior-Security-Engineer--Agentic-AI---Automation--Hybrid---Seattle--WA-_R-900409-1",
+      "status": "200",
+      "outcome": "pass"
+    },
+    {
+      "url": "https://boards-api.greenhouse.io/v1/boards/tailscale/jobs/4766957005",
+      "status": "200",
+      "outcome": "pass"
+    },
+    {
+      "url": "https://boards-api.greenhouse.io/v1/boards/okta/jobs/8486261",
+      "status": "200",
+      "outcome": "pass"
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/openai/3403e819-6b6b-4127-abf2-027d28dcee23",
+      "status": "200",
+      "outcome": "inconclusive (SPA); passed via Ashby API"
+    },
+    {
+      "url": "https://blueorigin.wd5.myworkdayjobs.com/wday/cxs/blueorigin/BlueOrigin/job/Greater-Seattle-Area/Site-Reliability-Engineer-III---Engines_R77467",
+      "status": "200",
+      "outcome": "filter fail"
+    }
+  ],
+  "api_hits": [
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs?content=true",
+      "status": 200,
+      "outcome": "374 reqs, 1 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/elastic/jobs?content=true",
+      "status": 200,
+      "outcome": "315 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/honeycomb/jobs?content=true",
+      "status": 200,
+      "outcome": "13 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/tenableinc/jobs?content=true",
+      "status": 200,
+      "outcome": "52 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/reddit/jobs?content=true",
+      "status": 200,
+      "outcome": "171 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/grafanalabs/jobs?content=true",
+      "status": 200,
+      "outcome": "97 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs?content=true",
+      "status": 200,
+      "outcome": "pass (contributed picks): 539 reqs, 12 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/fastly/jobs?content=true",
+      "status": 200,
+      "outcome": "49 reqs, 1 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs?content=true",
+      "status": 200,
+      "outcome": "245 reqs, 3 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/canonical/jobs?content=true",
+      "status": 200,
+      "outcome": "319 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/wizinc/jobs?content=true",
+      "status": 200,
+      "outcome": "78 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+      "status": 200,
+      "outcome": "721 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/okta/jobs?content=true",
+      "status": 200,
+      "outcome": "pass (contributed picks): 312 reqs, 7 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/zscaler/jobs?content=true",
+      "status": 200,
+      "outcome": "314 reqs, 6 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/sunnova/jobs?content=true",
+      "status": 200,
+      "outcome": "2 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/chargepoint/jobs?content=true",
+      "status": 200,
+      "outcome": "34 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/smarterdx/jobs?content=true",
+      "status": 200,
+      "outcome": "0 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/garnerhealth/jobs?content=true",
+      "status": 200,
+      "outcome": "51 reqs, 2 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/digicert/jobs?content=true",
+      "status": 200,
+      "outcome": "34 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/corelight/jobs?content=true",
+      "status": 200,
+      "outcome": "16 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/bitwarden/jobs?content=true",
+      "status": 200,
+      "outcome": "21 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/securityscorecard/jobs?content=true",
+      "status": 200,
+      "outcome": "11 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/finitestate/jobs?content=true",
+      "status": 200,
+      "outcome": "9 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/censys/jobs?content=true",
+      "status": 200,
+      "outcome": "27 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/twosixtechnologies/jobs?content=true",
+      "status": 200,
+      "outcome": "75 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/digitalocean98/jobs?content=true",
+      "status": 200,
+      "outcome": "122 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/spycloud/jobs?content=true",
+      "status": 200,
+      "outcome": "8 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/deepwatchinc/jobs?content=true",
+      "status": 200,
+      "outcome": "8 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/chainguard/jobs?content=true",
+      "status": 200,
+      "outcome": "84 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/blueorigin/jobs?content=true",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/spacex/jobs?content=true",
+      "status": 200,
+      "outcome": "3617 reqs, 3 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/duck-duck-go",
+      "status": 200,
+      "outcome": "7 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/snyk",
+      "status": 200,
+      "outcome": "38 reqs, 2 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/davidenergy",
+      "status": 200,
+      "outcome": "0 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/Crusoe",
+      "status": 200,
+      "outcome": "243 reqs, 3 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/tenex",
+      "status": 200,
+      "outcome": "45 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/iterable",
+      "status": 200,
+      "outcome": "22 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/horizon3ai",
+      "status": 200,
+      "outcome": "178 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/cribl",
+      "status": 200,
+      "outcome": "65 reqs, 1 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/sciencelogic",
+      "status": 200,
+      "outcome": "0 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/paxos",
+      "status": 200,
+      "outcome": "23 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/moxfive",
+      "status": 200,
+      "outcome": "11 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.lever.co/v0/postings/palantir?mode=json",
+      "status": 200,
+      "outcome": "315 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Lever"
+    },
+    {
+      "endpoint": "https://api.lever.co/v0/postings/coalfire?mode=json",
+      "status": 200,
+      "outcome": "25 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Lever"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/transcendinc/jobs?content=true",
+      "status": 200,
+      "outcome": "2 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/akuity/jobs?content=true",
+      "status": 200,
+      "outcome": "10 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/obsidiansecurity/jobs?content=true",
+      "status": 200,
+      "outcome": "20 reqs, 2 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/recordedfuture/jobs?content=true",
+      "status": 200,
+      "outcome": "69 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/hyperproof/jobs?content=true",
+      "status": 200,
+      "outcome": "4 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/recordedfuture/jobs?content=true",
+      "status": 200,
+      "outcome": "69 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/sumologic/jobs?content=true",
+      "status": 200,
+      "outcome": "26 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/axonius/jobs?content=true",
+      "status": 200,
+      "outcome": "18 reqs, 2 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/panther/jobs?content=true",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/redcanary/jobs?content=true",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/huntress/jobs?content=true",
+      "status": 200,
+      "outcome": "45 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/abnormalsecurity/jobs?content=true",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/expel/jobs?content=true",
+      "status": 200,
+      "outcome": "3 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/arcticwolf/jobs?content=true",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/vanta/jobs?content=true",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/drata/jobs?content=true",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/tailscale/jobs?content=true",
+      "status": 200,
+      "outcome": "pass (contributed picks): 102 reqs, 6 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/temporaltechnologies/jobs?content=true",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/cockroachlabs/jobs?content=true",
+      "status": 200,
+      "outcome": "7 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=true",
+      "status": 200,
+      "outcome": "438 reqs, 2 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/rubrik/jobs?content=true",
+      "status": 200,
+      "outcome": "233 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/netskope/jobs?content=true",
+      "status": 200,
+      "outcome": "131 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/sentinellabs/jobs?content=true",
+      "status": 200,
+      "outcome": "156 reqs, 4 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/samsara/jobs?content=true",
+      "status": 200,
+      "outcome": "320 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/affirm/jobs?content=true",
+      "status": 200,
+      "outcome": "198 reqs, 2 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/robinhood/jobs?content=true",
+      "status": 200,
+      "outcome": "218 reqs, 1 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/coinbase/jobs?content=true",
+      "status": 200,
+      "outcome": "214 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/discord/jobs?content=true",
+      "status": 200,
+      "outcome": "27 reqs, 2 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/dropbox/jobs?content=true",
+      "status": 200,
+      "outcome": "82 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/pinterest/jobs?content=true",
+      "status": 200,
+      "outcome": "135 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+      "status": 200,
+      "outcome": "69 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/lyft/jobs?content=true",
+      "status": 200,
+      "outcome": "153 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true",
+      "status": 200,
+      "outcome": "198 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true",
+      "status": 200,
+      "outcome": "715 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/anduril/jobs?content=true",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/smartsheet/jobs?content=true",
+      "status": 200,
+      "outcome": "77 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/remitly/jobs?content=true",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Greenhouse"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/plextrac",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/panther",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/semgrep",
+      "status": 200,
+      "outcome": "16 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/vanta",
+      "status": 200,
+      "outcome": "37 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/drata",
+      "status": 200,
+      "outcome": "7 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/temporal",
+      "status": 200,
+      "outcome": "98 reqs, 2 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/ramp",
+      "status": 200,
+      "outcome": "178 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/notion",
+      "status": 200,
+      "outcome": "174 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/openai",
+      "status": 200,
+      "outcome": "pass (contributed picks): 877 reqs, 2 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/snowflake",
+      "status": 200,
+      "outcome": "396 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/sentry",
+      "status": 200,
+      "outcome": "32 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/akuity",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/huntress",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/1password",
+      "status": 200,
+      "outcome": "61 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/chainguard",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/obsidian",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Ashby"
+    },
+    {
+      "endpoint": "https://api.lever.co/v0/postings/filevine?mode=json",
+      "status": 200,
+      "outcome": "70 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Lever"
+    },
+    {
+      "endpoint": "https://api.lever.co/v0/postings/certifid?mode=json",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Lever"
+    },
+    {
+      "endpoint": "https://api.lever.co/v0/postings/jobgether?mode=json",
+      "status": 200,
+      "outcome": "2360 reqs, 118 fresh with Terraform/Ansible",
+      "ats": "Lever"
+    },
+    {
+      "endpoint": "https://api.lever.co/v0/postings/netflix?mode=json",
+      "status": "HTTP Error 404: Not Found",
+      "outcome": "error",
+      "ats": "Lever"
+    },
+    {
+      "endpoint": "https://api.lever.co/v0/postings/highspot?mode=json",
+      "status": 200,
+      "outcome": "0 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Lever"
+    },
+    {
+      "endpoint": "https://api.lever.co/v0/postings/outreach?mode=json",
+      "status": 200,
+      "outcome": "14 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Lever"
+    },
+    {
+      "endpoint": "https://api.lever.co/v0/postings/rover?mode=json",
+      "status": 200,
+      "outcome": "12 reqs, 0 fresh with Terraform/Ansible",
+      "ats": "Lever"
+    },
+    {
+      "endpoint": "https://leidos.wd5.myworkdayjobs.com/wday/cxs/leidos/External/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "pass (contributed picks): listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://crowdstrike.wd5.myworkdayjobs.com/wday/cxs/crowdstrike/crowdstrikecareers/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 7, details 1, errors 6, hits 1",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://nordstrom.wd501.myworkdayjobs.com/wday/cxs/nordstrom/nordstrom_careers/jobs",
+      "status": 200,
+      "outcome": "pass (contributed picks): listed 4, details 1, errors 0, hits 1",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://ffive.wd5.myworkdayjobs.com/wday/cxs/ffive/f5jobs/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://redhat.wd5.myworkdayjobs.com/wday/cxs/redhat/Jobs/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 20, details 0, errors 8, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://suse.wd3.myworkdayjobs.com/wday/cxs/suse/Jobsatsuse/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://paloaltonetworks.wd5.myworkdayjobs.com/wday/cxs/paloaltonetworks/panwexternalcareers/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://dukeenergy.wd1.myworkdayjobs.com/wday/cxs/dukeenergy/Search/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://sunrun.wd5.myworkdayjobs.com/wday/cxs/sunrun/Sunrun_Careers/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://blueorigin.wd5.myworkdayjobs.com/wday/cxs/blueorigin/BlueOrigin/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://cisco.wd5.myworkdayjobs.com/wday/cxs/cisco/Cisco_Careers/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTGeneral/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 14, details 1, errors 8, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://workiva.wd1.myworkdayjobs.com/wday/cxs/workiva/careers/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://leidos.wd5.myworkdayjobs.com/wday/cxs/leidos/External/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "pass (contributed picks): listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://crowdstrike.wd5.myworkdayjobs.com/wday/cxs/crowdstrike/crowdstrikecareers/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://ffive.wd5.myworkdayjobs.com/wday/cxs/ffive/f5jobs/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 27, details 5, errors 17, hits 4",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://redhat.wd5.myworkdayjobs.com/wday/cxs/redhat/Jobs/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 16, details 0, errors 9, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://suse.wd3.myworkdayjobs.com/wday/cxs/suse/Jobsatsuse/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://paloaltonetworks.wd5.myworkdayjobs.com/wday/cxs/paloaltonetworks/panwexternalcareers/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 6, details 0, errors 6, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://dukeenergy.wd1.myworkdayjobs.com/wday/cxs/dukeenergy/Search/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://sunrun.wd5.myworkdayjobs.com/wday/cxs/sunrun/Sunrun_Careers/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://blueorigin.wd5.myworkdayjobs.com/wday/cxs/blueorigin/BlueOrigin/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://cisco.wd5.myworkdayjobs.com/wday/cxs/cisco/Cisco_Careers/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 28, details 3, errors 16, hits 1",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTGeneral/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 2, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "https://workiva.wd1.myworkdayjobs.com/wday/cxs/workiva/careers/jobs",
+      "status": "HTTP Error 429: Too Many Requests",
+      "outcome": "listed 0, details 0, errors 0, hits 0",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "leidos.wd5 Workday jobs+detail",
+      "status": "200 with intermittent 429",
+      "outcome": "later retry: 4 fresh remote details fetched, 2 pass",
+      "ats": "Workday"
+    },
+    {
+      "endpoint": "blueorigin.wd5 Workday jobs+detail",
+      "status": "200 with intermittent 429",
+      "outcome": "later retry: partial; several 429; R77467 filter-fail",
+      "ats": "Workday"
+    }
+  ],
+  "dashboard_updated": true,
+  "coverage_gaps": "SUSE/Workiva not searched; CrowdStrike/F5/Red Hat/PANW/Cisco/AT&T/Leidos/Blue Origin partial (Workday 429)."
+}
